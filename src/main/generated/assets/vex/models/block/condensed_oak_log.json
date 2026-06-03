@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "vex:block/condensed_oak_log_top",
+    "side": "vex:block/condensed_oak_log"
+  }
+}

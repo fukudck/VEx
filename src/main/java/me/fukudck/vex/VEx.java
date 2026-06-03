@@ -1,6 +1,9 @@
 package me.fukudck.vex;
 
-import me.fukudck.vex.items.ModItems;
+import eu.pb4.polymer.resourcepack.api.PolymerResourcePackUtils;
+import me.fukudck.vex.registries.VExBlocks;
+import me.fukudck.vex.registries.VExCreativeModeTabs;
+import me.fukudck.vex.registries.VExItems;
 import net.fabricmc.api.ModInitializer;
 
 import org.slf4j.Logger;
@@ -21,6 +24,12 @@ public class VEx implements ModInitializer {
 		// Proceed with mild caution.
 
 		LOGGER.info("Hello Fabric world!");
-		ModItems.registerModItems();
+
+		VExBlocks.init();
+		VExItems.init();
+
+		VExCreativeModeTabs.register();
+		PolymerResourcePackUtils.addModAssets(MOD_ID);
+
 	}
 }

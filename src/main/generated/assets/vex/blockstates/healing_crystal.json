@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "vex:block/healing_crystal"
+    }
+  }
+}
