@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "vex:block/copper_waystone"
+    }
+  }
+}

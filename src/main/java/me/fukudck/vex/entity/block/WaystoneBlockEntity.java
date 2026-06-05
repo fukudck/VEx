@@ -18,7 +18,7 @@ public class WaystoneBlockEntity extends BlockEntity {
     @Override
     public void preRemoveSideEffects(BlockPos pos, BlockState state) {
         super.preRemoveSideEffects(pos, state);
-        VEx.LOGGER.info("preRemoveSideEffects called");
+        // VEx.LOGGER.info("preRemoveSideEffects called");
         if (level != null)
             Waystone.onRemoved(level, pos);
     }

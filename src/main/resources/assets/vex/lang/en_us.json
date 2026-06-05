@@ -4,5 +4,40 @@
   "creative_mode.tab.fluorite": "Test",
   "block.vex.condensed_dirt": "Condensed Dirt",
   "block.vex.fluorite_block": "Fluorite Block",
-  "block.vex.raw_fluorite_block": "Raw Fluorite Block"
+  "block.vex.raw_fluorite_block": "Raw Fluorite Block",
+  "block.vex.andesite_waystone": "Andesite Waystone",
+  "block.vex.copper_waystone": "Copper Waystone",
+  "block.vex.deepslate_waystone": "Deepslate Waystone",
+  "block.vex.mossy_waystone": "Mossy Waystone",
+  "block.vex.prismarine_waystone": "Prismarine Waystone",
+  "block.vex.quartz_waystone": "Quartz Waystone",
+  "block.vex.red_sand_waystone": "Red Sand Waystone",
+  "block.vex.sand_waystone": "Sand Waystone",
+  "block.vex.tuff_waystone": "Tuff Waystone",
+  "block.vex.nether_waystone": "Nether Waystone",
+
+  "message.vex.waystone.claimed": "You claimed %s!",
+  "message.vex.waystone.discovered": "You discovered %s!",
+
+  "gui.vex.waystone.page_previous": "Previous Page",
+  "gui.vex.waystone.page_next": "Next Page",
+  "gui.vex.waystone.steal_waystone": "Take Ownership",
+  "gui.vex.waystone.change_icon": "Change Icon",
+  "gui.vex.waystone.change_name": "Change Name",
+  "gui.vex.waystone.change_name_title": "Enter Waystone Name",
+  "gui.vex.waystone.change_icon_title": "Choose Icon",
+  "gui.vex.waystone.change_icon_instruction": "Click an item from your inventory",
+  "gui.vex.waystone.forget_waystone": "Forget \"%s\"?",
+
+  "gui.vex.waystone.mode_private": "Mode: Private",
+  "gui.vex.waystone.mode_discovery": "Mode: Discovery",
+  "gui.vex.waystone.mode_public": "Mode: Public",
+  "gui.vex.waystone.mode_hint": "Click to change access mode",
+
+  "gui.vex.waystone.protection_on": "Protection: ON",
+  "gui.vex.waystone.protection_off": "Protection: OFF",
+  "gui.vex.waystone.protection_hint": "Click to toggle protection",
+
+  "error.vex.waystone.not_enough_xp": "Not enough XP! Need %s more levels.",
+  "error.vex.waystone.no_dimension": "Destination dimension no longer exists!"
 }

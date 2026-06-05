@@ -1,8 +1,10 @@
 package me.fukudck.vex.registries;
 
+import eu.pb4.factorytools.api.block.MultiBlock;
 import eu.pb4.factorytools.api.item.MultiBlockItem;
 import eu.pb4.polymer.blocks.api.BlockModelType;
 import eu.pb4.polymer.blocks.api.PolymerTexturedBlock;
+import eu.pb4.polymer.core.api.block.PolymerBlock;
 import eu.pb4.polymer.core.api.item.PolymerBlockItem;
 import me.fukudck.vex.VEx;
 import me.fukudck.vex.blocks.ExplosiveBlock;
@@ -30,41 +32,119 @@ public class VExBlocks {
             "explosive_dirt",
             ExplosiveBlock::create,
             BlockBehaviour.Properties.of().sound(SoundType.GRASS).strength(1.5f),
-            true
+            true,
+            false
     );
 
     public static final HealingBlock HEALING_CRYSTAL = register(
             "healing_crystal",
             HealingBlock::create,
             BlockBehaviour.Properties.of().sound(SoundType.GLASS).strength(2f).lightLevel(s -> 7),
-            true
+            true,
+            false
     );
 
     public static final VExRotatedPillarBlock CONDENSED_OAK_LOG = register(
             "condensed_oak_log",
             VExRotatedPillarBlock::new,
             BlockBehaviour.Properties.of().sound(SoundType.WOOD).strength(2f),
-            true
+            true,
+            false
     );
 
     public static final VExCustomBlock FLUORITE_BLOCK = register(
             "fluorite_block",
             VExCustomBlock::create,
             BlockBehaviour.Properties.of().sound(SoundType.AMETHYST).strength(2f),
-            true
+            true,
+            false
     );
 
     public static final VExCustomBlock RAW_FLUORITE_BLOCK = register(
             "raw_fluorite_block",
             VExCustomBlock::create,
             BlockBehaviour.Properties.of().sound(SoundType.AMETHYST).strength(2f),
-            true
+            true,
+            false
     );
 
     public static final Waystone ANDESITE_WAYSTONE = register(
             "andesite_waystone",
             Waystone::new,
-            BlockBehaviour.Properties.ofFullCopy(Blocks.ANDESITE).sound(SoundType.STONE).lightLevel(s -> 15),
+            BlockBehaviour.Properties.ofFullCopy(Blocks.POLISHED_ANDESITE).sound(SoundType.STONE).lightLevel(s -> 15),
+            true,
+            true
+    );
+
+    public static final Waystone COPPER_WAYSTONE = register(
+            "copper_waystone",
+            Waystone::new,
+            BlockBehaviour.Properties.ofFullCopy(Blocks.WAXED_COPPER_BLOCK).sound(SoundType.COPPER).lightLevel(s -> 15),
+            true,
+            true
+    );
+
+    public static final Waystone DEEPSLATE_WAYSTONE = register(
+            "deepslate_waystone",
+            Waystone::new,
+            BlockBehaviour.Properties.ofFullCopy(Blocks.DEEPSLATE_BRICKS).sound(SoundType.DEEPSLATE_BRICKS).lightLevel(s -> 15),
+            true,
+            true
+    );
+
+    public static final Waystone MOSSY_WAYSTONE = register(
+            "mossy_waystone",
+            Waystone::new,
+            BlockBehaviour.Properties.ofFullCopy(Blocks.MOSSY_STONE_BRICKS).sound(SoundType.STONE).lightLevel(s -> 15),
+            true,
+            true
+    );
+
+    public static final Waystone NETHER_WAYSTONE = register(
+            "nether_waystone",
+            Waystone::new,
+            BlockBehaviour.Properties.ofFullCopy(Blocks.NETHER_BRICKS).sound(SoundType.NETHER_BRICKS).lightLevel(s -> 15),
+            true,
+            true
+    );
+
+    public static final Waystone PRISMARINE_WAYSTONE = register(
+            "prismarine_waystone",
+            Waystone::new,
+            BlockBehaviour.Properties.ofFullCopy(Blocks.PRISMARINE_BRICKS).sound(SoundType.STONE).lightLevel(s -> 15),
+            true,
+            true
+    );
+
+    public static final Waystone QUARTZ_WAYSTONE = register(
+            "quartz_waystone",
+            Waystone::new,
+            BlockBehaviour.Properties.ofFullCopy(Blocks.QUARTZ_BRICKS).sound(SoundType.STONE).lightLevel(s -> 15),
+            true,
+            true
+    );
+
+    public static final Waystone RED_SAND_WAYSTONE = register(
+            "red_sand_waystone",
+            Waystone::new,
+            BlockBehaviour.Properties.ofFullCopy(Blocks.CUT_RED_SANDSTONE).sound(SoundType.STONE).lightLevel(s -> 15),
+            true,
+            true
+    );
+
+    public static final Waystone SAND_WAYSTONE = register(
+            "sand_waystone",
+            Waystone::new,
+            BlockBehaviour.Properties.ofFullCopy(Blocks.CUT_SANDSTONE).sound(SoundType.STONE).lightLevel(s -> 15),
+            true,
+            true
+    );
+
+    public static final Waystone TUFF_WAYSTONE = register(
+            "tuff_waystone",
+            Waystone::new,
+            BlockBehaviour.Properties.ofFullCopy(Blocks.TUFF_BRICKS).sound(SoundType.TUFF_BRICKS).lightLevel(s -> 15),
+            true,
             true
     );
 
@@ -72,7 +152,8 @@ public class VExBlocks {
             String name,
             Function<BlockBehaviour.Properties, T> blockFactory,
             BlockBehaviour.Properties settings,
-            boolean shouldRegisterItem
+            boolean shouldRegisterItem,
+            boolean isMultiBlock
     ) {
         Identifier id = Identifier.fromNamespaceAndPath(VEx.MOD_ID, name);
         ResourceKey<Block> blockKey = ResourceKey.create(Registries.BLOCK, id);
@@ -84,7 +165,9 @@ public class VExBlocks {
 
             Item.Properties blockItemProps = new Item.Properties().setId(itemKey).useBlockDescriptionPrefix();
 
-            PolymerBlockItem blockItem = new PolymerBlockItem(block, blockItemProps);
+            Item blockItem = isMultiBlock
+                    ? new MultiBlockItem((MultiBlock & PolymerBlock) block, blockItemProps)
+                    : new PolymerBlockItem(block, blockItemProps);
 
             Registry.register(BuiltInRegistries.ITEM, id, blockItem);
         }
