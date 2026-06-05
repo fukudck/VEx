@@ -19,7 +19,6 @@ public class VExCreativeModeTabs {
                         output.accept(VExBlocks.EXPLOSIVE_DIRT);
                         output.accept(VExBlocks.HEALING_CRYSTAL);
 
-
                     }).build());
 
     public static void register() {

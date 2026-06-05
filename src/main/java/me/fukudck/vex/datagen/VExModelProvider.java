@@ -1,7 +1,5 @@
 package me.fukudck.vex.datagen;
 
-import me.fukudck.vex.old_code.CustomBlocks;
-import me.fukudck.vex.old_code.CustomItems;
 import me.fukudck.vex.registries.VExBlocks;
 import me.fukudck.vex.registries.VExItems;
 import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
@@ -11,8 +9,8 @@ import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.model.ModelTemplates;
 import net.minecraft.client.data.models.model.TexturedModel;
 
-public class ModModelProvider extends FabricModelProvider {
-    public ModModelProvider(FabricPackOutput output) {
+public class VExModelProvider extends FabricModelProvider {
+    public VExModelProvider(FabricPackOutput output) {
         super(output);
     }
 
@@ -20,7 +18,9 @@ public class ModModelProvider extends FabricModelProvider {
     public void generateBlockStateModels(BlockModelGenerators blockModelGenerators) {
         blockModelGenerators.createTrivialCube(VExBlocks.EXPLOSIVE_DIRT);
         blockModelGenerators.createTrivialCube(VExBlocks.HEALING_CRYSTAL);
-        blockModelGenerators.createAxisAlignedPillarBlock (VExBlocks.CONDENSED_OAK_LOG, TexturedModel.COLUMN_ALT);
+        blockModelGenerators.createAxisAlignedPillarBlock(VExBlocks.CONDENSED_OAK_LOG, TexturedModel.COLUMN_ALT);
+        blockModelGenerators.createTrivialCube(VExBlocks.ANDESITE_WAYSTONE);
+
 
     }
 
