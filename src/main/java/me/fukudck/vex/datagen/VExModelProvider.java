@@ -20,12 +20,14 @@ public class VExModelProvider extends FabricModelProvider {
         blockModelGenerators.createTrivialCube(VExBlocks.HEALING_CRYSTAL);
         blockModelGenerators.createAxisAlignedPillarBlock(VExBlocks.CONDENSED_OAK_LOG, TexturedModel.COLUMN_ALT);
         blockModelGenerators.createTrivialCube(VExBlocks.ANDESITE_WAYSTONE);
-
+        blockModelGenerators.createTrivialCube(VExBlocks.FLUORITE_BLOCK);
+        blockModelGenerators.createTrivialCube(VExBlocks.RAW_FLUORITE_BLOCK);
 
     }
 
     @Override
     public void generateItemModels(ItemModelGenerators itemModelGenerators) {
         itemModelGenerators.generateFlatItem(VExItems.FLUORITE, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(VExItems.RAW_FLUORITE, ModelTemplates.FLAT_ITEM);
     }
 }

@@ -1,5 +1,8 @@
 {
   "item.vex.fluorite": "Fluorite",
+  "item.vex.raw_fluorite": "Raw Fluorite",
   "creative_mode.tab.fluorite": "Test",
-  "block.vex.condensed_dirt": "Condensed Dirt"
+  "block.vex.condensed_dirt": "Condensed Dirt",
+  "block.vex.fluorite_block": "Fluorite Block",
+  "block.vex.raw_fluorite_block": "Raw Fluorite Block"
 }

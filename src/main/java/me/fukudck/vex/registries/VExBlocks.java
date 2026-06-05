@@ -8,6 +8,7 @@ import me.fukudck.vex.VEx;
 import me.fukudck.vex.blocks.ExplosiveBlock;
 import me.fukudck.vex.blocks.HealingBlock;
 import me.fukudck.vex.blocks.Waystone;
+import me.fukudck.vex.blocks.generic.GenericBlock;
 import me.fukudck.vex.blocks.generic.VExRotatedPillarBlock;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -41,6 +42,20 @@ public class VExBlocks {
             "condensed_oak_log",
             BlockBehaviour.Properties.of().sound(SoundType.WOOD).strength(2f)
     );
+
+    public static final GenericBlock FLUORITE_BLOCK = registerTextured(
+            "fluorite_block",
+            props -> new GenericBlock(props,BlockModelType.FULL_BLOCK,"fluorite_block"),
+            BlockBehaviour.Properties.of().sound(SoundType.AMETHYST).strength(2f)
+    );
+
+    public static final GenericBlock RAW_FLUORITE_BLOCK = registerTextured(
+            "raw_fluorite_block",
+            props -> new GenericBlock(props,BlockModelType.FULL_BLOCK,"raw_fluorite_block"),
+            BlockBehaviour.Properties.of().sound(SoundType.AMETHYST).strength(2f)
+    );
+
+
 
     public static final Waystone ANDESITE_WAYSTONE = registerMultiBlock(
             "andesite_waystone",

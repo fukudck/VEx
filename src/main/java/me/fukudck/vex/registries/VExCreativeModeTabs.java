@@ -16,6 +16,7 @@ public class VExCreativeModeTabs {
                     .title(Component.translatable("creative_mode.tab.fluorite"))
                     .displayItems((parameters, output) -> {
                         output.accept(VExItems.FLUORITE);
+                        output.accept(VExItems.RAW_FLUORITE);
                         output.accept(VExBlocks.EXPLOSIVE_DIRT);
                         output.accept(VExBlocks.HEALING_CRYSTAL);
 

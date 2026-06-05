@@ -22,7 +22,12 @@ public class VExItems {
             FluoriteItem::new,
             new SimplePolymerItem.Properties()
     );
-
+    
+    public static final FluoriteItem RAW_FLUORITE = registerItem(
+            "raw_fluorite",
+            FluoriteItem::new,
+            new SimplePolymerItem.Properties()
+    );
 
     // Dùng chung cho mọi item kế thừa SimplePolymerItem
     private static <T extends SimplePolymerItem> T registerItem(
@@ -45,9 +50,9 @@ public class VExItems {
     public static void init() {
         VEx.LOGGER.info("Registering VEx items");
 
-//        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS).register(output -> {
-//            output.accept(FLUORITE);
-//            output.accept(SOUL_SHARD);
-//        });
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS).register(output -> {
+            output.accept(FLUORITE);
+            output.accept(RAW_FLUORITE);
+        });
     }
 }
