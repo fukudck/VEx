@@ -2,6 +2,7 @@ package me.fukudck.vex.blocks.generic;
 
 import eu.pb4.polymer.blocks.api.*;
 import me.fukudck.vex.VEx;
+import me.fukudck.vex.mixin.PropertiesAccessor;
 import net.fabricmc.fabric.api.networking.v1.context.PacketContext;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.RotatedPillarBlock;
@@ -16,10 +17,10 @@ public class VExRotatedPillarBlock extends RotatedPillarBlock implements Polymer
     private final BlockState polymerStateY;
     private final BlockState polymerStateZ;
 
-    public VExRotatedPillarBlock(Properties props, String modelID) {
-        super(props);
+    public VExRotatedPillarBlock(Properties settings) {
+        super(settings);
 
-        Identifier model = Identifier.fromNamespaceAndPath(VEx.MOD_ID, "block/" + modelID);
+        Identifier model = ((PropertiesAccessor) settings).getId().identifier().withPrefix("block/");
 
         this.polymerStateY = PolymerBlockResourceUtils.requestBlock(
                 BlockModelType.FULL_BLOCK,

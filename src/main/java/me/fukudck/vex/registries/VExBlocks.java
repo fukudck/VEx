@@ -8,7 +8,7 @@ import me.fukudck.vex.VEx;
 import me.fukudck.vex.blocks.ExplosiveBlock;
 import me.fukudck.vex.blocks.HealingBlock;
 import me.fukudck.vex.blocks.Waystone;
-import me.fukudck.vex.blocks.generic.GenericBlock;
+import me.fukudck.vex.blocks.generic.VExCustomBlock;
 import me.fukudck.vex.blocks.generic.VExRotatedPillarBlock;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -26,104 +26,72 @@ import java.util.function.Function;
 
 public class VExBlocks {
 
-    public static final ExplosiveBlock EXPLOSIVE_DIRT = registerTextured(
+    public static final ExplosiveBlock EXPLOSIVE_DIRT = register(
             "explosive_dirt",
-            props -> new ExplosiveBlock(props, BlockModelType.FULL_BLOCK, "explosive_dirt"),
-            BlockBehaviour.Properties.of().sound(SoundType.GRASS).strength(1.5f)
+            ExplosiveBlock::create,
+            BlockBehaviour.Properties.of().sound(SoundType.GRASS).strength(1.5f),
+            true
     );
 
-    public static final HealingBlock HEALING_CRYSTAL = registerTextured(
+    public static final HealingBlock HEALING_CRYSTAL = register(
             "healing_crystal",
-            props -> new HealingBlock(props, BlockModelType.FULL_BLOCK, "healing_crystal"),
-            BlockBehaviour.Properties.of().sound(SoundType.GLASS).strength(2f).lightLevel(s -> 7)
+            HealingBlock::create,
+            BlockBehaviour.Properties.of().sound(SoundType.GLASS).strength(2f).lightLevel(s -> 7),
+            true
     );
 
-    public static final RotatedPillarBlock CONDENSED_OAK_LOG = registerLog(
+    public static final VExRotatedPillarBlock CONDENSED_OAK_LOG = register(
             "condensed_oak_log",
-            BlockBehaviour.Properties.of().sound(SoundType.WOOD).strength(2f)
+            VExRotatedPillarBlock::new,
+            BlockBehaviour.Properties.of().sound(SoundType.WOOD).strength(2f),
+            true
     );
 
-    public static final GenericBlock FLUORITE_BLOCK = registerTextured(
+    public static final VExCustomBlock FLUORITE_BLOCK = register(
             "fluorite_block",
-            props -> new GenericBlock(props,BlockModelType.FULL_BLOCK,"fluorite_block"),
-            BlockBehaviour.Properties.of().sound(SoundType.AMETHYST).strength(2f)
+            VExCustomBlock::create,
+            BlockBehaviour.Properties.of().sound(SoundType.AMETHYST).strength(2f),
+            true
     );
 
-    public static final GenericBlock RAW_FLUORITE_BLOCK = registerTextured(
+    public static final VExCustomBlock RAW_FLUORITE_BLOCK = register(
             "raw_fluorite_block",
-            props -> new GenericBlock(props,BlockModelType.FULL_BLOCK,"raw_fluorite_block"),
-            BlockBehaviour.Properties.of().sound(SoundType.AMETHYST).strength(2f)
+            VExCustomBlock::create,
+            BlockBehaviour.Properties.of().sound(SoundType.AMETHYST).strength(2f),
+            true
     );
 
-
-
-    public static final Waystone ANDESITE_WAYSTONE = registerMultiBlock(
+    public static final Waystone ANDESITE_WAYSTONE = register(
             "andesite_waystone",
+            Waystone::new,
             BlockBehaviour.Properties.ofFullCopy(Blocks.ANDESITE).sound(SoundType.STONE).lightLevel(s -> 15),
-            Waystone::new
+            true
     );
 
-
-    // ── PolymerTexturedBlock
-    private static <T extends Block & PolymerTexturedBlock> T registerTextured(
+    private static <T extends Block> T register(
             String name,
-            Function<BlockBehaviour.Properties, T> factory,
-            BlockBehaviour.Properties props
+            Function<BlockBehaviour.Properties, T> blockFactory,
+            BlockBehaviour.Properties settings,
+            boolean shouldRegisterItem
     ) {
         Identifier id = Identifier.fromNamespaceAndPath(VEx.MOD_ID, name);
-        T block = factory.apply(props.setId(ResourceKey.create(Registries.BLOCK, id)));
+        ResourceKey<Block> blockKey = ResourceKey.create(Registries.BLOCK, id);
 
-        Registry.register(BuiltInRegistries.ITEM, id,
-                new PolymerBlockItem(block,
-                        new Item.Properties()
-                                .setId(ResourceKey.create(Registries.ITEM, id))
-                                .useBlockDescriptionPrefix()
-                )
-        );
+        T block = blockFactory.apply(settings.setId(blockKey));
 
-        return Registry.register(BuiltInRegistries.BLOCK, id, block);
+        if (shouldRegisterItem) {
+            ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, id);
+
+            Item.Properties blockItemProps = new Item.Properties().setId(itemKey).useBlockDescriptionPrefix();
+
+            PolymerBlockItem blockItem = new PolymerBlockItem(block, blockItemProps);
+
+            Registry.register(BuiltInRegistries.ITEM, id, blockItem);
+        }
+
+        return Registry.register(BuiltInRegistries.BLOCK, id , block);
+
     }
-
-    // ── VExRotatedPillarBlock
-    private static VExRotatedPillarBlock registerLog(String name, BlockBehaviour.Properties props) {
-        Identifier id = Identifier.fromNamespaceAndPath(VEx.MOD_ID, name);
-
-        VExRotatedPillarBlock block = new VExRotatedPillarBlock(
-                props.setId(ResourceKey.create(Registries.BLOCK, id)),
-                name
-        );
-
-        Registry.register(BuiltInRegistries.ITEM, id,
-                new PolymerBlockItem(block,
-                        new Item.Properties()
-                                .setId(ResourceKey.create(Registries.ITEM, id))
-                                .useBlockDescriptionPrefix()
-                )
-        );
-
-        return Registry.register(BuiltInRegistries.BLOCK, id, block);
-    }
-
-    // ── MultiBlock
-    private static Waystone registerMultiBlock(
-            String name,
-            BlockBehaviour.Properties props,
-            Function<BlockBehaviour.Properties, Waystone> factory
-    ) {
-        Identifier id = Identifier.fromNamespaceAndPath(VEx.MOD_ID, name);
-        Waystone block = factory.apply(props.setId(ResourceKey.create(Registries.BLOCK, id)));
-
-        Registry.register(BuiltInRegistries.ITEM, id,
-                new MultiBlockItem(block,
-                        new Item.Properties()
-                                .setId(ResourceKey.create(Registries.ITEM, id))
-                                .useBlockDescriptionPrefix()
-                )
-        );
-
-        return Registry.register(BuiltInRegistries.BLOCK, id, block);
-    }
-
     public static void init() {
         VEx.LOGGER.info("Registering VEx blocks");
     }

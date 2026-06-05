@@ -3,6 +3,7 @@ package me.fukudck.vex.blocks;
 import eu.pb4.polymer.blocks.api.*;
 import eu.pb4.polymer.core.api.block.SimplePolymerBlock;
 import me.fukudck.vex.VEx;
+import me.fukudck.vex.blocks.generic.VExCustomBlock;
 import net.fabricmc.fabric.api.networking.v1.context.PacketContext;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.Level;
@@ -12,16 +13,16 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.core.BlockPos;
 
-public class ExplosiveBlock extends Block implements PolymerTexturedBlock {
-    private final BlockState polymerBlockState;
+public class ExplosiveBlock extends VExCustomBlock.TexturedBlock  {
 
-    public ExplosiveBlock(Properties settings, BlockModelType type, String modelID) {
+    public ExplosiveBlock(Properties settings) {
         super(settings);
-        this.polymerBlockState = PolymerBlockResourceUtils.requestBlock(
-                type,
-                PolymerBlockModel.of(Identifier.fromNamespaceAndPath(VEx.MOD_ID, "block/" + modelID))
-        );
     }
+
+    public static ExplosiveBlock create(Properties settings) {
+        return new ExplosiveBlock(settings);
+    }
+
 
     // Khi player đào xong block này → nổ
     @Override
@@ -36,8 +37,4 @@ public class ExplosiveBlock extends Block implements PolymerTexturedBlock {
         }
     }
 
-    @Override
-    public BlockState getPolymerBlockState(BlockState state, PacketContext context) {
-        return this.polymerBlockState;
-    }
 }
