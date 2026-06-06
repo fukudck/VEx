@@ -2,11 +2,10 @@ package me.fukudck.vex.registries;
 
 import eu.pb4.factorytools.api.block.MultiBlock;
 import eu.pb4.factorytools.api.item.MultiBlockItem;
-import eu.pb4.polymer.blocks.api.BlockModelType;
-import eu.pb4.polymer.blocks.api.PolymerTexturedBlock;
 import eu.pb4.polymer.core.api.block.PolymerBlock;
 import eu.pb4.polymer.core.api.item.PolymerBlockItem;
 import me.fukudck.vex.VEx;
+import me.fukudck.vex.blocks.AncientPortalFrame;
 import me.fukudck.vex.blocks.ExplosiveBlock;
 import me.fukudck.vex.blocks.HealingBlock;
 import me.fukudck.vex.blocks.Waystone;
@@ -20,7 +19,6 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 
@@ -146,6 +144,14 @@ public class VExBlocks {
             BlockBehaviour.Properties.ofFullCopy(Blocks.TUFF_BRICKS).sound(SoundType.TUFF_BRICKS).lightLevel(s -> 15),
             true,
             true
+    );
+
+    public static final AncientPortalFrame ANCIENT_PORTAL_FRAME = register(
+            "ancient_portal_frame",
+            AncientPortalFrame::new,
+            BlockBehaviour.Properties.of(),
+            true,
+            false
     );
 
     private static <T extends Block> T register(

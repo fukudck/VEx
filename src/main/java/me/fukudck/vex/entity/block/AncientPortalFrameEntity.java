@@ -1,0 +1,76 @@
+package me.fukudck.vex.entity.block;
+
+import me.fukudck.vex.VEx;
+import me.fukudck.vex.registries.VExBlockEntities;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.resources.Identifier;
+import net.minecraft.util.ProblemReporter;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.TagValueOutput;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
+
+
+public class AncientPortalFrameEntity extends BlockEntity{
+    private String eye = "empty";
+
+    public AncientPortalFrameEntity(BlockPos worldPosition, BlockState blockState) {
+        super(VExBlockEntities.ANCIENT_PORTAL_FRAME_ENTITY, worldPosition, blockState);
+    }
+
+    @Override
+    protected void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
+        output.putString("eye_inside", this.eye);
+    }
+
+    @Override
+    protected void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
+        this.eye = input.getString("eye_inside").orElse("");
+    }
+
+    // Sync With Client
+    @Override
+    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+        try (ProblemReporter.ScopedCollector problemreporter = new ProblemReporter.ScopedCollector(this.problemPath(), VEx.LOGGER)) {
+            TagValueOutput valueOutput = TagValueOutput.createWithContext(problemreporter, registries);
+            saveAdditional(valueOutput);
+            return valueOutput.buildResult();
+        }
+    }
+
+    @Override
+    public ClientboundBlockEntityDataPacket getUpdatePacket() {
+        return ClientboundBlockEntityDataPacket.create(this);
+    }
+
+    public void setEye(String eye) {
+        this.eye = eye;
+    }
+
+    public String getEye() {
+        return this.eye;
+    }
+
+    public Identifier getEyeID() {
+        return Identifier.fromNamespaceAndPath(VEx.MOD_ID, this.eye);
+    }
+
+    public Item getEyeItem() {
+        return BuiltInRegistries.ITEM.get(getEyeID()).get().value();
+    }
+
+    public boolean isEmpty() {
+        return this.eye.equals("empty");
+    }
+
+
+
+}

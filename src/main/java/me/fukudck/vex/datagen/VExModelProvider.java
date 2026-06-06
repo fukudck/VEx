@@ -28,6 +28,7 @@ public class VExModelProvider extends FabricModelProvider {
         blockModelGenerators.createTrivialCube(VExBlocks.RAW_FLUORITE_BLOCK);
 
 
+
         createWaystoneBlockstate(blockModelGenerators, VExBlocks.ANDESITE_WAYSTONE);
         createWaystoneBlockstate(blockModelGenerators, VExBlocks.COPPER_WAYSTONE);
         createWaystoneBlockstate(blockModelGenerators, VExBlocks.DEEPSLATE_WAYSTONE);
@@ -38,17 +39,6 @@ public class VExModelProvider extends FabricModelProvider {
         createWaystoneBlockstate(blockModelGenerators, VExBlocks.RED_SAND_WAYSTONE);
         createWaystoneBlockstate(blockModelGenerators, VExBlocks.SAND_WAYSTONE);
         createWaystoneBlockstate(blockModelGenerators, VExBlocks.TUFF_WAYSTONE);
-//        blockModelGenerators.createTrivialCube(VExBlocks.ANDESITE_WAYSTONE);
-//        blockModelGenerators.createTrivialCube(VExBlocks.COPPER_WAYSTONE);
-//        blockModelGenerators.createTrivialCube(VExBlocks.DEEPSLATE_WAYSTONE);
-//        blockModelGenerators.createTrivialCube(VExBlocks.MOSSY_WAYSTONE);
-//        blockModelGenerators.createTrivialCube(VExBlocks.NETHER_WAYSTONE);
-//        blockModelGenerators.createTrivialCube(VExBlocks.PRISMARINE_WAYSTONE);
-//        blockModelGenerators.createTrivialCube(VExBlocks.QUARTZ_WAYSTONE);
-//        blockModelGenerators.createTrivialCube(VExBlocks.RED_SAND_WAYSTONE);
-//        blockModelGenerators.createTrivialCube(VExBlocks.SAND_WAYSTONE);
-//        blockModelGenerators.createTrivialCube(VExBlocks.TUFF_WAYSTONE);
-
 
 
     }
@@ -71,5 +61,23 @@ public class VExModelProvider extends FabricModelProvider {
     public void generateItemModels(ItemModelGenerators itemModelGenerators) {
         itemModelGenerators.generateFlatItem(VExItems.FLUORITE, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(VExItems.RAW_FLUORITE, ModelTemplates.FLAT_ITEM);
+
+        itemModelGenerators.generateFlatItem(VExItems.ELDER_EYE, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(VExItems.ELDRITCH_EYE, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(VExItems.AMBER_EYE, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(VExItems.AQUATIC_EYE, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(VExItems.ARCHAIC_EYE, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(VExItems.BOUND_EYE, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(VExItems.CHIMERIC_EYE, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(VExItems.CREEPING_EYE, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(VExItems.CURIOUS_EYE, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(VExItems.FORGED_EYE, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(VExItems.GOLDEN_EYE, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(VExItems.OMINOUS_EYE, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(VExItems.OPULENT_EYE, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(VExItems.QUEENS_EYE, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(VExItems.SPELLBOUND_EYE, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(VExItems.WITHERED_EYE, ModelTemplates.FLAT_ITEM);
+
     }
 }

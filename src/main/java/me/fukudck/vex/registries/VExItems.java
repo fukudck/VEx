@@ -3,6 +3,7 @@ package me.fukudck.vex.registries;
 import eu.pb4.polymer.core.api.item.SimplePolymerItem;
 import me.fukudck.vex.VEx;
 import me.fukudck.vex.items.FluoriteItem;
+import me.fukudck.vex.items.VExEnderEye;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -28,6 +29,105 @@ public class VExItems {
             FluoriteItem::new,
             new SimplePolymerItem.Properties()
     );
+
+    public static final VExEnderEye AMBER_EYE = registerItem(
+            "amber_eye",
+            VExEnderEye::new,
+            new SimplePolymerItem.Properties()
+    );
+
+    public static final VExEnderEye AQUATIC_EYE = registerItem(
+            "aquatic_eye",
+            VExEnderEye::new,
+            new SimplePolymerItem.Properties()
+    );
+
+    public static final VExEnderEye ARCHAIC_EYE = registerItem(
+            "archaic_eye",
+            VExEnderEye::new,
+            new SimplePolymerItem.Properties()
+    );
+
+    public static final VExEnderEye BOUND_EYE = registerItem(
+            "bound_eye",
+            VExEnderEye::new,
+            new SimplePolymerItem.Properties()
+    );
+
+    public static final VExEnderEye CHIMERIC_EYE = registerItem(
+            "chimeric_eye",
+            VExEnderEye::new,
+            new SimplePolymerItem.Properties()
+    );
+
+    public static final VExEnderEye CREEPING_EYE = registerItem(
+            "creeping_eye",
+            VExEnderEye::new,
+            new SimplePolymerItem.Properties()
+    );
+
+    public static final VExEnderEye CURIOUS_EYE = registerItem(
+            "curious_eye",
+            VExEnderEye::new,
+            new SimplePolymerItem.Properties()
+    );
+
+    public static final VExEnderEye ELDER_EYE = registerItem(
+            "elder_eye",
+            VExEnderEye::new,
+            new SimplePolymerItem.Properties()
+    );
+
+    public static final VExEnderEye ELDRITCH_EYE = registerItem(
+            "eldritch_eye",
+            VExEnderEye::new,
+            new SimplePolymerItem.Properties()
+    );
+
+    public static final VExEnderEye FORGED_EYE = registerItem(
+            "forged_eye",
+            VExEnderEye::new,
+            new SimplePolymerItem.Properties()
+    );
+
+    public static final VExEnderEye GOLDEN_EYE = registerItem(
+            "golden_eye",
+            VExEnderEye::new,
+            new SimplePolymerItem.Properties()
+    );
+
+    public static final VExEnderEye OMINOUS_EYE = registerItem(
+            "ominous_eye",
+            VExEnderEye::new,
+            new SimplePolymerItem.Properties()
+    );
+
+    public static final VExEnderEye OPULENT_EYE = registerItem(
+            "opulent_eye",
+            VExEnderEye::new,
+            new SimplePolymerItem.Properties()
+    );
+
+    public static final VExEnderEye QUEENS_EYE = registerItem(
+            "queens_eye",
+            VExEnderEye::new,
+            new SimplePolymerItem.Properties()
+    );
+
+    public static final VExEnderEye SPELLBOUND_EYE = registerItem(
+            "spellbound_eye",
+            VExEnderEye::new,
+            new SimplePolymerItem.Properties()
+    );
+
+    public static final VExEnderEye WITHERED_EYE = registerItem(
+            "withered_eye",
+            VExEnderEye::new,
+            new SimplePolymerItem.Properties()
+    );
+
+
+
 
     // Dùng chung cho mọi item kế thừa SimplePolymerItem
     private static <T extends SimplePolymerItem> T registerItem(
