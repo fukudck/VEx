@@ -1,6 +1,24 @@
 {
   "item.vex.fluorite": "Fluorite",
   "item.vex.raw_fluorite": "Raw Fluorite",
+
+  "item.vex.amber_eye": "Amber Eye",
+  "item.vex.aquatic_eye": "Aquatic Eye",
+  "item.vex.archaic_eye": "Archaic Eye",
+  "item.vex.chimeric_eye": "Chimeric Eye",
+  "item.vex.bound_eye": "Bound Eye",
+  "item.vex.curious_eye": "Curious Eye",
+  "item.vex.elder_eye": "Elder Eye",
+  "item.vex.eldritch_eye": "Eldritch Eye",
+  "item.vex.creeping_eye": "Creeping Eye",
+  "item.vex.forged_eye": "Forged Eye",
+  "item.vex.golden_eye": "Golden Eye",
+  "item.vex.ominous_eye": "Ominous Eye",
+  "item.vex.opulent_eye": "Opulent Eye",
+  "item.vex.queens_eye": "Queen's Eye",
+  "item.vex.spellbound_eye": "Spellbound Eye",
+  "item.vex.withered_eye": "Withered Eye",
+
   "creative_mode.tab.fluorite": "Test",
   "block.vex.condensed_dirt": "Condensed Dirt",
   "block.vex.fluorite_block": "Fluorite Block",
@@ -18,6 +36,10 @@
 
   "message.vex.waystone.claimed": "You claimed %s!",
   "message.vex.waystone.discovered": "You discovered %s!",
+
+  "message.vex.custom_eye.portal_not_built_well": "The portal is not built correctly",
+  "message.vex.custom_eye.place": "The eye has already been placed",
+  "message.vex.custom_eye.frame_has_eye": "The frame already has an eye",
 
   "gui.vex.waystone.page_previous": "Previous Page",
   "gui.vex.waystone.page_next": "Next Page",
@@ -39,5 +61,6 @@
   "gui.vex.waystone.protection_hint": "Click to toggle protection",
 
   "error.vex.waystone.not_enough_xp": "Not enough XP! Need %s more levels.",
-  "error.vex.waystone.no_dimension": "Destination dimension no longer exists!"
+  "error.vex.waystone.no_dimension": "Destination dimension no longer exists!",
+  "block.vex.ender_eye.warning": "The eye doesn't want to be used"
 }

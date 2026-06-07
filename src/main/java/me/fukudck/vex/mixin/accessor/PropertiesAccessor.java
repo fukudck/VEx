@@ -1,4 +1,4 @@
-package me.fukudck.vex.mixin;
+package me.fukudck.vex.mixin.accessor;
 
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.block.Block;
