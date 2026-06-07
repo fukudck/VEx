@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:blasting",
+  "category": "blocks",
+  "cookingtime": 100,
+  "experience": 0.25,
+  "group": "fluorite",
+  "ingredient": "vex:raw_fluorite_block",
+  "result": {
+    "id": "vex:fluorite"
+  }
+}

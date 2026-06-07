@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "fluorite",
+  "ingredients": [
+    "vex:raw_fluorite_block"
+  ],
+  "result": {
+    "count": 9,
+    "id": "vex:raw_fluorite"
+  }
+}
