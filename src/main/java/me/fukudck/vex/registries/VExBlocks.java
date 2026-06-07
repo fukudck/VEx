@@ -149,7 +149,7 @@ public class VExBlocks {
     public static final AncientPortalFrame ANCIENT_PORTAL_FRAME = register(
             "ancient_portal_frame",
             AncientPortalFrame::new,
-            BlockBehaviour.Properties.of(),
+            BlockBehaviour.Properties.ofFullCopy(Blocks.END_PORTAL_FRAME),
             true,
             false
     );

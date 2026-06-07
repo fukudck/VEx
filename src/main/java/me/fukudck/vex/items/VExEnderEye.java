@@ -101,6 +101,7 @@ public class VExEnderEye extends SimplePolymerItem {
 
             // Display different message based on if the portal is well-built or not
             BlockPattern.BlockPatternMatch isPortalWellBuilt = AncientPortalFrame.getCompletedPortalShape(false).find(level, blockpos);
+            assert itemUse.getPlayer() != null;
             if (isPortalWellBuilt == null) {
                 itemUse.getPlayer().sendSystemMessage(Component.translatable("message.vex.custom_eye.portal_not_built_well"));
             }

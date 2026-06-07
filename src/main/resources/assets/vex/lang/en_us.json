@@ -61,5 +61,6 @@
   "gui.vex.waystone.protection_hint": "Click to toggle protection",
 
   "error.vex.waystone.not_enough_xp": "Not enough XP! Need %s more levels.",
-  "error.vex.waystone.no_dimension": "Destination dimension no longer exists!"
+  "error.vex.waystone.no_dimension": "Destination dimension no longer exists!",
+  "block.vex.ender_eye.warning": "The eye doesn't want to be used"
 }

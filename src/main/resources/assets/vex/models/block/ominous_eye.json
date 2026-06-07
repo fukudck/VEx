@@ -1,0 +1,7 @@
+{
+	"parent": "vex:block/portal_eye",
+	"textures": {
+		"0": "vex:block/eyes/ominous_eye",
+		"particle": "vex:item/ominous_eye"
+	}
+}

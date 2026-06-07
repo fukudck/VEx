@@ -7,5 +7,5 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 @Mixin(EyeOfEnder.class)
 public interface EyeOfEnderEntityAccessor {
     @Accessor("surviveAfterDeath")
-    public void setSurviveAfterDeath(boolean dropsItem);
+    void setSurviveAfterDeath(boolean dropsItem);
 }
