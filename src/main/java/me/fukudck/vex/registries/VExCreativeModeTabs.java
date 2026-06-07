@@ -17,6 +17,24 @@ public class VExCreativeModeTabs {
                     .displayItems((parameters, output) -> {
                         output.accept(VExItems.FLUORITE);
                         output.accept(VExItems.RAW_FLUORITE);
+
+                        output.accept(VExItems.AMBER_EYE);
+                        output.accept(VExItems.ELDER_EYE);
+                        output.accept(VExItems.AQUATIC_EYE);
+                        output.accept(VExItems.BOUND_EYE);
+                        output.accept(VExItems.ARCHAIC_EYE);
+                        output.accept(VExItems.ELDRITCH_EYE);
+                        output.accept(VExItems.CHIMERIC_EYE);
+                        output.accept(VExItems.CREEPING_EYE);
+                        output.accept(VExItems.CURIOUS_EYE);
+                        output.accept(VExItems.FORGED_EYE);
+                        output.accept(VExItems.GOLDEN_EYE);
+                        output.accept(VExItems.OMINOUS_EYE);
+                        output.accept(VExItems.OPULENT_EYE);
+                        output.accept(VExItems.QUEENS_EYE);
+                        output.accept(VExItems.SPELLBOUND_EYE);
+                        output.accept(VExItems.WITHERED_EYE);
+
                         output.accept(VExBlocks.EXPLOSIVE_DIRT);
                         output.accept(VExBlocks.HEALING_CRYSTAL);
 

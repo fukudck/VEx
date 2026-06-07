@@ -3,8 +3,10 @@
   "package": "me.fukudck.vex.mixin",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
+    "EnderEyeItemMixin",
     "ExampleMixin",
-    "PropertiesAccessor"
+    "accessor.EyeOfEnderEntityAccessor",
+    "accessor.PropertiesAccessor"
   ],
   "injectors": {
     "defaultRequire": 1

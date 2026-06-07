@@ -1,12 +1,10 @@
 package me.fukudck.vex.blocks.generic;
 
 import eu.pb4.polymer.blocks.api.*;
-import me.fukudck.vex.VEx;
-import me.fukudck.vex.mixin.PropertiesAccessor;
+import me.fukudck.vex.mixin.accessor.PropertiesAccessor;
 import net.fabricmc.fabric.api.networking.v1.context.PacketContext;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.RotatedPillarBlock;
-import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.core.Direction;
 

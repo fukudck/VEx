@@ -7,8 +7,8 @@ import net.minecraft.core.HolderLookup;
 
 import java.util.concurrent.CompletableFuture;
 
-public class ModBlockLootTableProvider extends FabricBlockLootSubProvider {
-    public ModBlockLootTableProvider(FabricPackOutput packOutput, CompletableFuture<HolderLookup.Provider> registriesFuture) {
+public class VExLootTableProvider extends FabricBlockLootSubProvider {
+    public VExLootTableProvider(FabricPackOutput packOutput, CompletableFuture<HolderLookup.Provider> registriesFuture) {
         super(packOutput, registriesFuture);
     }
 
@@ -19,6 +19,15 @@ public class ModBlockLootTableProvider extends FabricBlockLootSubProvider {
         dropSelf(VExBlocks.FLUORITE_BLOCK);
         dropSelf(VExBlocks.RAW_FLUORITE_BLOCK);
         dropSelf(VExBlocks.ANDESITE_WAYSTONE);
+        dropSelf(VExBlocks.COPPER_WAYSTONE);
+        dropSelf(VExBlocks.DEEPSLATE_WAYSTONE);
+        dropSelf(VExBlocks.MOSSY_WAYSTONE);
+        dropSelf(VExBlocks.NETHER_WAYSTONE);
+        dropSelf(VExBlocks.PRISMARINE_WAYSTONE);
+        dropSelf(VExBlocks.RED_SAND_WAYSTONE);
+        dropSelf(VExBlocks.SAND_WAYSTONE);
+        dropSelf(VExBlocks.TUFF_WAYSTONE);
+
 
     }
 }

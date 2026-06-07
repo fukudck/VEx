@@ -2,6 +2,7 @@ package me.fukudck.vex.registries;
 
 import eu.pb4.polymer.core.api.block.PolymerBlockUtils;
 import me.fukudck.vex.VEx;
+import me.fukudck.vex.entity.block.AncientPortalFrameEntity;
 import me.fukudck.vex.entity.block.WaystoneBlockEntity;
 import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
 import net.minecraft.core.Registry;
@@ -27,7 +28,28 @@ public class VExBlockEntities {
             VExBlocks.TUFF_WAYSTONE
     );
 
+    public static final BlockEntityType<AncientPortalFrameEntity> ANCIENT_PORTAL_FRAME_ENTITY = registerportal(
+            "ancient_portal_frame",
+            AncientPortalFrameEntity::new,
+            VExBlocks.ANCIENT_PORTAL_FRAME
+    );
+
     private static <T extends WaystoneBlockEntity> BlockEntityType<T> register(
+            String name,
+            FabricBlockEntityTypeBuilder.Factory<T> factory,
+            Block... blocks
+    ) {
+        Identifier id = Identifier.fromNamespaceAndPath(VEx.MOD_ID, name);
+        var x =  Registry.register(
+                BuiltInRegistries.BLOCK_ENTITY_TYPE,
+                id,
+                FabricBlockEntityTypeBuilder.<T>create(factory, blocks).build()
+        );
+        PolymerBlockUtils.registerBlockEntity(x);
+        return x;
+    }
+
+    private static <T extends AncientPortalFrameEntity> BlockEntityType<T> registerportal(
             String name,
             FabricBlockEntityTypeBuilder.Factory<T> factory,
             Block... blocks
