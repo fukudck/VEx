@@ -8,6 +8,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CookingBookCategory;
 import net.minecraft.world.level.ItemLike;
 
@@ -47,11 +48,22 @@ public class VExRecipeProvider extends FabricRecipeProvider {
                         .group("fluorite")
                         .save(output);
 
-
-
-
-
-
+                shaped(RecipeCategory.MISC, VExItems.CHIMERIC_EYE)
+                        .pattern(" A ")
+                        .pattern("TEH")
+                        .pattern(" R ")
+                        .define('A', Items.ARMADILLO_SCUTE)
+                        .define('T', Items.TURTLE_SCUTE)
+                        .define('E', Items.ENDER_EYE)
+                        .define('H', Items.GOAT_HORN)
+                        .define('R', Items.RABBIT_HIDE)
+                        .unlockedBy(getHasName(Items.ARMADILLO_SCUTE), has(Items.ARMADILLO_SCUTE))
+                        .unlockedBy(getHasName(Items.TURTLE_SCUTE), has(Items.TURTLE_SCUTE))
+                        .unlockedBy(getHasName(Items.ENDER_EYE), has(Items.ENDER_EYE))
+                        .unlockedBy(getHasName(Items.GOAT_HORN), has(Items.GOAT_HORN))
+                        .unlockedBy(getHasName(Items.RABBIT_HIDE), has(Items.RABBIT_HIDE))
+                        .group("eye")
+                        .save(output);
 
             }
         };

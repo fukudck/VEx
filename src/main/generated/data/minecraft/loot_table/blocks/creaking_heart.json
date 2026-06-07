@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "clock": "minecraft:overworld",
+          "condition": "minecraft:time_check",
+          "period": 24000,
+          "value": {
+            "max": 23000.0,
+            "min": 13000.0
+          }
+        },
+        {
+          "chance": 0.3,
+          "condition": "minecraft:random_chance"
+        },
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "vex:amber_eye"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ]
+}
