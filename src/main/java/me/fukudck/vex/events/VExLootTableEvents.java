@@ -23,55 +23,24 @@ public class VExLootTableEvents {
             Identifier.withDefaultNamespace("archaeology/trail_ruins_common"),
             Identifier.withDefaultNamespace("archaeology/trail_ruins_rare")
     );
-    
+
     public static void register() {
         LootTableEvents.MODIFY.register((key, tableBuilder, source, registries) -> {
-            boolean isArchaeology = ARCHAEOLOGY_TABLES.stream().anyMatch(loc -> key.identifier().equals(loc));
+            boolean isArchaeology = ARCHAEOLOGY_TABLES.stream()
+                    .anyMatch(loc -> key.identifier().equals(loc));
 
-            if (isArchaeology) {
-                if(key.equals(Blocks.SUSPICIOUS_GRAVEL.getLootTable()) || key.equals(Blocks.SUSPICIOUS_SAND.getLootTable()))
-                    tableBuilder.withPool(
-                            LootPool.lootPool()
-                                    .setRolls(ConstantValue.exactly(1))
-                                    .when(LootItemRandomChanceCondition.randomChance(0.05f))
-                                    .add(LootItem.lootTableItem(VExItems.ARCHAIC_EYE))
-                    );
-            } else {
-                tableBuilder.withPool(
-                        LootPool.lootPool()
-                                .setRolls(ConstantValue.exactly(1))
-                                .when(LootItemRandomChanceCondition.randomChance(0.1f))
-                                .add(LootItem.lootTableItem(VExItems.ARCHAIC_EYE))
-                );
-            }
+            if (!isArchaeology) return;
 
-//            if (key.equals(Blocks.SUSPICIOUS_GRAVEL.getLootTable())) {
-//                if (isArchaeology) {
-//                    tableBuilder.withPool(
-//                            LootPool.lootPool()
-//                                    .setRolls(ConstantValue.exactly(1))
-//                                    .when(LootItemRandomChanceCondition.randomChance(0.5f))
-//                                    .add(LootItem.lootTableItem(VExItems.ARCHAIC_EYE))
-//                    );
-//                }
-//            }
-//
-//            if (key.equals(Blocks.SUSPICIOUS_SAND.getLootTable())) {
-//                if (isArchaeology) {
-//                    tableBuilder.withPool(
-//                            LootPool.lootPool()
-//                                    .setRolls(ConstantValue.exactly(1))
-//                                    .when(LootItemRandomChanceCondition.randomChance(0.5f))
-//                                    .add(LootItem.lootTableItem(VExItems.ARCHAIC_EYE))
-//                    );
-//                }
-//            }
-
-
-
-
-
+            // Inject into the existing pool instead of adding a new one.
+            // This adds ARCHAIC_EYE as a weighted entry alongside vanilla items,
+            // so only ONE item is drawn per roll total.
+            tableBuilder.modifyPools(poolBuilder ->
+                    poolBuilder.add(
+                            LootItem.lootTableItem(VExItems.ARCHAIC_EYE)
+                                    .setWeight(2) // tune weight relative to other entries
+                                    .when(LootItemRandomChanceCondition.randomChance(0.9f))
+                    )
+            );
         });
-        VEx.LOGGER.info("Registering VEx events");
     }
 }
