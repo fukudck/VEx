@@ -11,7 +11,6 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
-import net.minecraft.world.entity.boss.wither.WitherBoss;
 import net.minecraft.world.level.block.Blocks;
 
 public class VExEntities {
@@ -41,6 +40,6 @@ public class VExEntities {
 
     public static void init() {
         VEx.LOGGER.info("Registering VEx entities");
-        FabricDefaultAttributeRegistry.register(POLYMER_WITHER, WitherBoss.createAttributes().build());
+        FabricDefaultAttributeRegistry.register(POLYMER_WITHER, PolymerWitherEntity.createAttributes().build());
     }
 }
