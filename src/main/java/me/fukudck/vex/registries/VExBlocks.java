@@ -69,7 +69,7 @@ public class VExBlocks {
     public static final Waystone ANDESITE_WAYSTONE = register(
             "andesite_waystone",
             Waystone::new,
-            BlockBehaviour.Properties.ofFullCopy(Blocks.POLISHED_ANDESITE).sound(SoundType.STONE).lightLevel(s -> 15),
+            BlockBehaviour.Properties.of().sound(SoundType.STONE).lightLevel(s -> 15),
             true,
             true
     );
@@ -77,7 +77,7 @@ public class VExBlocks {
     public static final Waystone COPPER_WAYSTONE = register(
             "copper_waystone",
             Waystone::new,
-            BlockBehaviour.Properties.ofFullCopy(Blocks.WAXED_COPPER_BLOCK).sound(SoundType.COPPER).lightLevel(s -> 15),
+            BlockBehaviour.Properties.of().sound(SoundType.COPPER).lightLevel(s -> 15),
             true,
             true
     );
@@ -85,7 +85,7 @@ public class VExBlocks {
     public static final Waystone DEEPSLATE_WAYSTONE = register(
             "deepslate_waystone",
             Waystone::new,
-            BlockBehaviour.Properties.ofFullCopy(Blocks.DEEPSLATE_BRICKS).sound(SoundType.DEEPSLATE_BRICKS).lightLevel(s -> 15),
+            BlockBehaviour.Properties.of().sound(SoundType.DEEPSLATE_BRICKS).lightLevel(s -> 15),
             true,
             true
     );
@@ -93,7 +93,7 @@ public class VExBlocks {
     public static final Waystone MOSSY_WAYSTONE = register(
             "mossy_waystone",
             Waystone::new,
-            BlockBehaviour.Properties.ofFullCopy(Blocks.MOSSY_STONE_BRICKS).sound(SoundType.STONE).lightLevel(s -> 15),
+            BlockBehaviour.Properties.of().sound(SoundType.STONE).lightLevel(s -> 15),
             true,
             true
     );
@@ -101,7 +101,7 @@ public class VExBlocks {
     public static final Waystone NETHER_WAYSTONE = register(
             "nether_waystone",
             Waystone::new,
-            BlockBehaviour.Properties.ofFullCopy(Blocks.NETHER_BRICKS).sound(SoundType.NETHER_BRICKS).lightLevel(s -> 15),
+            BlockBehaviour.Properties.of().sound(SoundType.NETHER_BRICKS).lightLevel(s -> 15),
             true,
             true
     );
@@ -109,7 +109,7 @@ public class VExBlocks {
     public static final Waystone PRISMARINE_WAYSTONE = register(
             "prismarine_waystone",
             Waystone::new,
-            BlockBehaviour.Properties.ofFullCopy(Blocks.PRISMARINE_BRICKS).sound(SoundType.STONE).lightLevel(s -> 15),
+            BlockBehaviour.Properties.of().sound(SoundType.STONE).lightLevel(s -> 15),
             true,
             true
     );
@@ -117,7 +117,7 @@ public class VExBlocks {
     public static final Waystone QUARTZ_WAYSTONE = register(
             "quartz_waystone",
             Waystone::new,
-            BlockBehaviour.Properties.ofFullCopy(Blocks.QUARTZ_BRICKS).sound(SoundType.STONE).lightLevel(s -> 15),
+            BlockBehaviour.Properties.of().sound(SoundType.STONE).lightLevel(s -> 15),
             true,
             true
     );
@@ -125,7 +125,7 @@ public class VExBlocks {
     public static final Waystone RED_SAND_WAYSTONE = register(
             "red_sand_waystone",
             Waystone::new,
-            BlockBehaviour.Properties.ofFullCopy(Blocks.CUT_RED_SANDSTONE).sound(SoundType.STONE).lightLevel(s -> 15),
+            BlockBehaviour.Properties.of().sound(SoundType.STONE).lightLevel(s -> 15),
             true,
             true
     );
@@ -133,7 +133,7 @@ public class VExBlocks {
     public static final Waystone SAND_WAYSTONE = register(
             "sand_waystone",
             Waystone::new,
-            BlockBehaviour.Properties.ofFullCopy(Blocks.CUT_SANDSTONE).sound(SoundType.STONE).lightLevel(s -> 15),
+            BlockBehaviour.Properties.of().sound(SoundType.STONE).lightLevel(s -> 15),
             true,
             true
     );
@@ -141,7 +141,7 @@ public class VExBlocks {
     public static final Waystone TUFF_WAYSTONE = register(
             "tuff_waystone",
             Waystone::new,
-            BlockBehaviour.Properties.ofFullCopy(Blocks.TUFF_BRICKS).sound(SoundType.TUFF_BRICKS).lightLevel(s -> 15),
+            BlockBehaviour.Properties.of().sound(SoundType.TUFF_BRICKS).lightLevel(s -> 15),
             true,
             true
     );

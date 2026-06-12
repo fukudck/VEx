@@ -64,6 +64,147 @@ public class VExRecipeProvider extends FabricRecipeProvider {
                         .unlockedBy(getHasName(Items.RABBIT_HIDE), has(Items.RABBIT_HIDE))
                         .group("eye")
                         .save(output);
+                shaped(RecipeCategory.TRANSPORTATION, VExBlocks.ANDESITE_WAYSTONE.asItem())
+                        .pattern(" E ")
+                        .pattern("ALA")
+                        .pattern("SSS")
+                        .define('S', Items.ANDESITE)
+                        .define('E', Items.ENDER_EYE)
+                        .define('A', Items.AMETHYST_SHARD)
+                        .define('L', Items.LODESTONE)
+                        .unlockedBy(getHasName(Items.ENDER_EYE), has(Items.ENDER_EYE))
+                        .unlockedBy(getHasName(Items.LODESTONE), has(Items.LODESTONE))
+                        .unlockedBy(getHasName(Items.ENDER_PEARL), has(Items.ENDER_PEARL))
+                        .group("waystones")
+                        .save(output);
+
+                shaped(RecipeCategory.TRANSPORTATION, VExBlocks.COPPER_WAYSTONE.asItem())
+                        .pattern(" E ")
+                        .pattern("ALA")
+                        .pattern("SSS")
+                        .define('S', Items.COPPER_BLOCK)
+                        .define('E', Items.ENDER_EYE)
+                        .define('A', Items.AMETHYST_SHARD)
+                        .define('L', Items.LODESTONE)
+                        .unlockedBy(getHasName(Items.ENDER_EYE), has(Items.ENDER_EYE))
+                        .unlockedBy(getHasName(Items.LODESTONE), has(Items.LODESTONE))
+                        .unlockedBy(getHasName(Items.ENDER_PEARL), has(Items.ENDER_PEARL))
+                        .group("waystones")
+                        .save(output);
+
+                shaped(RecipeCategory.TRANSPORTATION, VExBlocks.DEEPSLATE_WAYSTONE.asItem())
+                        .pattern(" E ")
+                        .pattern("ALA")
+                        .pattern("SSS")
+                        .define('S', Items.COBBLED_DEEPSLATE)
+                        .define('E', Items.ENDER_EYE)
+                        .define('A', Items.AMETHYST_SHARD)
+                        .define('L', Items.LODESTONE)
+                        .unlockedBy(getHasName(Items.ENDER_EYE), has(Items.ENDER_EYE))
+                        .unlockedBy(getHasName(Items.LODESTONE), has(Items.LODESTONE))
+                        .unlockedBy(getHasName(Items.ENDER_PEARL), has(Items.ENDER_PEARL))
+                        .group("waystones")
+                        .save(output);
+
+                shaped(RecipeCategory.TRANSPORTATION, VExBlocks.MOSSY_WAYSTONE.asItem())
+                        .pattern(" E ")
+                        .pattern("ALA")
+                        .pattern("SSS")
+                        .define('S', Items.MOSSY_STONE_BRICKS)
+                        .define('E', Items.ENDER_EYE)
+                        .define('A', Items.AMETHYST_SHARD)
+                        .define('L', Items.LODESTONE)
+                        .unlockedBy(getHasName(Items.ENDER_EYE), has(Items.ENDER_EYE))
+                        .unlockedBy(getHasName(Items.LODESTONE), has(Items.LODESTONE))
+                        .unlockedBy(getHasName(Items.ENDER_PEARL), has(Items.ENDER_PEARL))
+                        .group("waystones")
+                        .save(output);
+
+                shaped(RecipeCategory.TRANSPORTATION, VExBlocks.NETHER_WAYSTONE.asItem())
+                        .pattern(" E ")
+                        .pattern("ALA")
+                        .pattern("SSS")
+                        .define('S', Items.NETHER_BRICKS)
+                        .define('E', Items.ENDER_EYE)
+                        .define('A', Items.AMETHYST_SHARD)
+                        .define('L', Items.LODESTONE)
+                        .unlockedBy(getHasName(Items.ENDER_EYE), has(Items.ENDER_EYE))
+                        .unlockedBy(getHasName(Items.LODESTONE), has(Items.LODESTONE))
+                        .unlockedBy(getHasName(Items.ENDER_PEARL), has(Items.ENDER_PEARL))
+                        .group("waystones")
+                        .save(output);
+
+                shaped(RecipeCategory.TRANSPORTATION, VExBlocks.PRISMARINE_WAYSTONE.asItem())
+                        .pattern(" E ")
+                        .pattern("ALA")
+                        .pattern("SSS")
+                        .define('S', Items.PRISMARINE_BRICKS)
+                        .define('E', Items.ENDER_EYE)
+                        .define('A', Items.AMETHYST_SHARD)
+                        .define('L', Items.LODESTONE)
+                        .unlockedBy(getHasName(Items.ENDER_EYE), has(Items.ENDER_EYE))
+                        .unlockedBy(getHasName(Items.LODESTONE), has(Items.LODESTONE))
+                        .unlockedBy(getHasName(Items.ENDER_PEARL), has(Items.ENDER_PEARL))
+                        .group("waystones")
+                        .save(output);
+
+                shaped(RecipeCategory.TRANSPORTATION, VExBlocks.QUARTZ_WAYSTONE.asItem())
+                        .pattern(" E ")
+                        .pattern("ALA")
+                        .pattern("SSS")
+                        .define('S', Items.QUARTZ_BLOCK)
+                        .define('E', Items.ENDER_EYE)
+                        .define('A', Items.AMETHYST_SHARD)
+                        .define('L', Items.LODESTONE)
+                        .unlockedBy(getHasName(Items.ENDER_EYE), has(Items.ENDER_EYE))
+                        .unlockedBy(getHasName(Items.LODESTONE), has(Items.LODESTONE))
+                        .unlockedBy(getHasName(Items.ENDER_PEARL), has(Items.ENDER_PEARL))
+                        .group("waystones")
+                        .save(output);
+
+                shaped(RecipeCategory.TRANSPORTATION, VExBlocks.RED_SAND_WAYSTONE.asItem())
+                        .pattern(" E ")
+                        .pattern("ALA")
+                        .pattern("SSS")
+                        .define('S', Items.RED_SANDSTONE)
+                        .define('E', Items.ENDER_EYE)
+                        .define('A', Items.AMETHYST_SHARD)
+                        .define('L', Items.LODESTONE)
+                        .unlockedBy(getHasName(Items.ENDER_EYE), has(Items.ENDER_EYE))
+                        .unlockedBy(getHasName(Items.LODESTONE), has(Items.LODESTONE))
+                        .unlockedBy(getHasName(Items.ENDER_PEARL), has(Items.ENDER_PEARL))
+                        .group("waystones")
+                        .save(output);
+
+                shaped(RecipeCategory.TRANSPORTATION, VExBlocks.SAND_WAYSTONE.asItem())
+                        .pattern(" E ")
+                        .pattern("ALA")
+                        .pattern("SSS")
+                        .define('S', Items.SANDSTONE)
+                        .define('E', Items.ENDER_EYE)
+                        .define('A', Items.AMETHYST_SHARD)
+                        .define('L', Items.LODESTONE)
+                        .unlockedBy(getHasName(Items.ENDER_EYE), has(Items.ENDER_EYE))
+                        .unlockedBy(getHasName(Items.LODESTONE), has(Items.LODESTONE))
+                        .unlockedBy(getHasName(Items.ENDER_PEARL), has(Items.ENDER_PEARL))
+                        .group("waystones")
+                        .save(output);
+
+                shaped(RecipeCategory.TRANSPORTATION, VExBlocks.TUFF_WAYSTONE.asItem())
+                        .pattern(" E ")
+                        .pattern("ALA")
+                        .pattern("SSS")
+                        .define('S', Items.TUFF)
+                        .define('E', Items.ENDER_EYE)
+                        .define('A', Items.AMETHYST_SHARD)
+                        .define('L', Items.LODESTONE)
+                        .unlockedBy(getHasName(Items.ENDER_EYE), has(Items.ENDER_EYE))
+                        .unlockedBy(getHasName(Items.LODESTONE), has(Items.LODESTONE))
+                        .unlockedBy(getHasName(Items.ENDER_PEARL), has(Items.ENDER_PEARL))
+                        .group("waystones")
+                        .save(output);
+
+
 
                 shaped(RecipeCategory.MISC, VExItems.WITHERED_EYE)
                         .pattern("SSS")
@@ -79,6 +220,8 @@ public class VExRecipeProvider extends FabricRecipeProvider {
             }
         };
     }
+
+
 
     @Override
     public String getName() {

@@ -2,6 +2,15 @@
   "values": [
     "vex:fluorite_block",
     "vex:raw_fluorite_block",
-    "vex:healing_crystal"
+    "vex:healing_crystal",
+    "vex:andesite_waystone",
+    "vex:copper_waystone",
+    "vex:deepslate_waystone",
+    "vex:mossy_waystone",
+    "vex:nether_waystone",
+    "vex:prismarine_waystone",
+    "vex:red_sand_waystone",
+    "vex:sand_waystone",
+    "vex:tuff_waystone"
   ]
 }

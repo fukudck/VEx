@@ -19,6 +19,15 @@ public class VExLootTableProvider extends FabricBlockLootSubProvider {
         dropSelf(VExBlocks.FLUORITE_BLOCK);
         dropSelf(VExBlocks.RAW_FLUORITE_BLOCK);
         dropSelf(VExBlocks.ANDESITE_WAYSTONE);
+        dropSelf(VExBlocks.COPPER_WAYSTONE);
+        dropSelf(VExBlocks.DEEPSLATE_WAYSTONE);
+        dropSelf(VExBlocks.MOSSY_WAYSTONE);
+        dropSelf(VExBlocks.NETHER_WAYSTONE);
+        dropSelf(VExBlocks.PRISMARINE_WAYSTONE);
+        dropSelf(VExBlocks.RED_SAND_WAYSTONE);
+        dropSelf(VExBlocks.SAND_WAYSTONE);
+        dropSelf(VExBlocks.TUFF_WAYSTONE);
+
 
 
 //        add(Blocks.CREAKING_HEART, LootTable.lootTable().withPool(applyExplosionCondition(VExItems.AMBER_EYE, LootPool.lootPool()

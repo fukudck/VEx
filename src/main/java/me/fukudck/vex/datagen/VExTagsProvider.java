@@ -18,8 +18,16 @@ public class VExTagsProvider extends FabricTagsProvider.BlockTagsProvider {
         valueLookupBuilder(BlockTags.MINEABLE_WITH_PICKAXE)
                 .add(VExBlocks.FLUORITE_BLOCK)
                 .add(VExBlocks.RAW_FLUORITE_BLOCK)
-                .add(VExBlocks.HEALING_CRYSTAL);
-//                .add(VExBlocks.ANDESITE_WAYSTONE);
+                .add(VExBlocks.HEALING_CRYSTAL)
+                .add(VExBlocks.ANDESITE_WAYSTONE)
+                .add(VExBlocks.COPPER_WAYSTONE)
+                .add(VExBlocks.DEEPSLATE_WAYSTONE)
+                .add(VExBlocks.MOSSY_WAYSTONE)
+                .add(VExBlocks.NETHER_WAYSTONE)
+                .add(VExBlocks.PRISMARINE_WAYSTONE)
+                .add(VExBlocks.RED_SAND_WAYSTONE)
+                .add(VExBlocks.SAND_WAYSTONE)
+                .add(VExBlocks.TUFF_WAYSTONE);
 
         valueLookupBuilder(BlockTags.MINEABLE_WITH_AXE)
                 .add(VExBlocks.CONDENSED_OAK_LOG);
@@ -27,7 +35,6 @@ public class VExTagsProvider extends FabricTagsProvider.BlockTagsProvider {
         valueLookupBuilder(BlockTags.NEEDS_IRON_TOOL)
                 .add(VExBlocks.FLUORITE_BLOCK)
                 .add(VExBlocks.RAW_FLUORITE_BLOCK)
-//                .add(VExBlocks.ANDESITE_WAYSTONE)
                 .add(VExBlocks.HEALING_CRYSTAL)
                 .add(VExBlocks.CONDENSED_OAK_LOG);
     }

@@ -50,7 +50,7 @@ public class Waystone extends MultiBlock implements FactoryBlock, EntityBlock {
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
 
     public Waystone(Properties settings) {
-        super(1, 2, 1, settings);
+        super(1, 2, 1, settings.strength(3f));
         this.registerDefaultState(this.defaultBlockState().setValue(FACING, Direction.NORTH));
     }
 
@@ -115,6 +115,11 @@ public class Waystone extends MultiBlock implements FactoryBlock, EntityBlock {
         if (record != null) {
             storage.destroyWaystone(record);
         }
+    }
+
+    @Override
+    public boolean forceLightUpdates(BlockState blockState) {
+        return isCenter(blockState);
     }
 
     @Override
