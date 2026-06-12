@@ -1,0 +1,16 @@
+{
+  "wants": {
+    "id": "minecraft:emerald",
+    "count": 40
+  },
+  "additional_wants": {
+    "id": "minecraft:amethyst_shard",
+    "count": 3
+  },
+  "gives": {
+    "id": "vex:forged_eye"
+  },
+  "max_uses": 1,
+  "xp": 30,
+  "reputation_discount": 0.05
+}

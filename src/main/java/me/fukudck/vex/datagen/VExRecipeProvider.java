@@ -65,6 +65,17 @@ public class VExRecipeProvider extends FabricRecipeProvider {
                         .group("eye")
                         .save(output);
 
+                shaped(RecipeCategory.MISC, VExItems.WITHERED_EYE)
+                        .pattern("SSS")
+                        .pattern("SNS")
+                        .pattern("SSS")
+                        .define('S', Items.SNOWBALL)
+                        .define('N', Items.NETHER_STAR)
+                        .unlockedBy(getHasName(Items.SNOWBALL), has(Items.SNOWBALL))
+                        .unlockedBy(getHasName(Items.NETHER_STAR), has(Items.NETHER_STAR))
+                        .group("eye")
+                        .save(output);
+
             }
         };
     }
