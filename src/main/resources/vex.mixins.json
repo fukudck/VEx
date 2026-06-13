@@ -5,9 +5,12 @@
   "mixins": [
     "EnchantmentMenuMixin",
     "EnderEyeItemMixin",
-    "ExampleMixin",
+    "EntityTypeMixin",
+    "WitherBossHurtMixin",
+    "WitherSkullMixin",
     "accessor.EyeOfEnderEntityAccessor",
-    "accessor.PropertiesAccessor"
+    "accessor.PropertiesAccessor",
+    "accessor.WitherBossAccessor"
   ],
   "injectors": {
     "defaultRequire": 1

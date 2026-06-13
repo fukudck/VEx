@@ -6,6 +6,7 @@ import me.fukudck.vex.command.VExCommands;
 import me.fukudck.vex.events.VExLootTableEvents;
 import me.fukudck.vex.registries.VExBlockEntities;
 import me.fukudck.vex.registries.VExBlocks;
+import me.fukudck.vex.registries.VExEntities;
 import me.fukudck.vex.registries.VExCreativeModeTabs;
 import me.fukudck.vex.registries.VExItems;
 import net.fabricmc.api.ModInitializer;
@@ -43,6 +44,7 @@ public class VEx implements ModInitializer {
 		VExBlocks.init();
 		VExBlockEntities.init();
 		VExItems.init();
+		VExEntities.init();
 
 		VExCreativeModeTabs.register();
 		VExLootTableEvents.register();
