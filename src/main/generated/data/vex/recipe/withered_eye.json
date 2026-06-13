@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "eye",
+  "key": {
+    "N": "minecraft:nether_star",
+    "S": "minecraft:snowball"
+  },
+  "pattern": [
+    "SSS",
+    "SNS",
+    "SSS"
+  ],
+  "result": {
+    "id": "vex:withered_eye"
+  }
+}

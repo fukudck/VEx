@@ -3,6 +3,7 @@
   "package": "me.fukudck.vex.mixin",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
+    "EnchantmentMenuMixin",
     "EnderEyeItemMixin",
     "ExampleMixin",
     "accessor.EyeOfEnderEntityAccessor",

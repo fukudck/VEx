@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "eye",
+  "key": {
+    "A": "minecraft:armadillo_scute",
+    "E": "minecraft:ender_eye",
+    "H": "minecraft:goat_horn",
+    "R": "minecraft:rabbit_hide",
+    "T": "minecraft:turtle_scute"
+  },
+  "pattern": [
+    " A ",
+    "TEH",
+    " R "
+  ],
+  "result": {
+    "id": "vex:chimeric_eye"
+  }
+}

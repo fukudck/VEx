@@ -3,6 +3,7 @@ package me.fukudck.vex;
 import eu.pb4.polymer.resourcepack.api.PolymerResourcePackUtils;
 import eu.pb4.polymer.resourcepack.extras.api.ResourcePackExtras;
 import me.fukudck.vex.command.VExCommands;
+import me.fukudck.vex.events.VExLootTableEvents;
 import me.fukudck.vex.registries.VExBlockEntities;
 import me.fukudck.vex.registries.VExBlocks;
 import me.fukudck.vex.registries.VExCreativeModeTabs;
@@ -44,6 +45,7 @@ public class VEx implements ModInitializer {
 		VExItems.init();
 
 		VExCreativeModeTabs.register();
+		VExLootTableEvents.register();
 
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
 			VExCommands.register(dispatcher);

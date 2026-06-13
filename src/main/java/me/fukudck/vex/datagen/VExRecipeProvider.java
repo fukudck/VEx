@@ -48,6 +48,22 @@ public class VExRecipeProvider extends FabricRecipeProvider {
                         .group("fluorite")
                         .save(output);
 
+                shaped(RecipeCategory.MISC, VExItems.CHIMERIC_EYE)
+                        .pattern(" A ")
+                        .pattern("TEH")
+                        .pattern(" R ")
+                        .define('A', Items.ARMADILLO_SCUTE)
+                        .define('T', Items.TURTLE_SCUTE)
+                        .define('E', Items.ENDER_EYE)
+                        .define('H', Items.GOAT_HORN)
+                        .define('R', Items.RABBIT_HIDE)
+                        .unlockedBy(getHasName(Items.ARMADILLO_SCUTE), has(Items.ARMADILLO_SCUTE))
+                        .unlockedBy(getHasName(Items.TURTLE_SCUTE), has(Items.TURTLE_SCUTE))
+                        .unlockedBy(getHasName(Items.ENDER_EYE), has(Items.ENDER_EYE))
+                        .unlockedBy(getHasName(Items.GOAT_HORN), has(Items.GOAT_HORN))
+                        .unlockedBy(getHasName(Items.RABBIT_HIDE), has(Items.RABBIT_HIDE))
+                        .group("eye")
+                        .save(output);
                 shaped(RecipeCategory.TRANSPORTATION, VExBlocks.ANDESITE_WAYSTONE.asItem())
                         .pattern(" E ")
                         .pattern("ALA")
@@ -190,10 +206,16 @@ public class VExRecipeProvider extends FabricRecipeProvider {
 
 
 
-
-
-
-
+                shaped(RecipeCategory.MISC, VExItems.WITHERED_EYE)
+                        .pattern("SSS")
+                        .pattern("SNS")
+                        .pattern("SSS")
+                        .define('S', Items.SNOWBALL)
+                        .define('N', Items.NETHER_STAR)
+                        .unlockedBy(getHasName(Items.SNOWBALL), has(Items.SNOWBALL))
+                        .unlockedBy(getHasName(Items.NETHER_STAR), has(Items.NETHER_STAR))
+                        .group("eye")
+                        .save(output);
 
             }
         };

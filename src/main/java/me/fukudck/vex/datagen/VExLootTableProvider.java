@@ -29,5 +29,30 @@ public class VExLootTableProvider extends FabricBlockLootSubProvider {
         dropSelf(VExBlocks.TUFF_WAYSTONE);
 
 
+
+//        add(Blocks.CREAKING_HEART, LootTable.lootTable().withPool(applyExplosionCondition(VExItems.AMBER_EYE, LootPool.lootPool()
+//                .setRolls(ConstantValue.exactly(1))
+//                .when(TimeCheck.time(registries.lookupOrThrow(Registries.WORLD_CLOCK).getOrThrow(ResourceKey.create(Registries.WORLD_CLOCK, Identifier.withDefaultNamespace("overworld"))), IntRange.range(13000, 23000)).setPeriod(24000))
+//                .when(LootItemRandomChanceCondition.randomChance(0.30f))
+//                .add(LootItem.lootTableItem(VExItems.AMBER_EYE))))
+//        );
+
+//        add(Blocks.SUSPICIOUS_SAND, LootTable.lootTable().withPool(applyExplosionCondition(VExItems.ARCHAIC_EYE, LootPool.lootPool()
+//                .setRolls(ConstantValue.exactly(1))
+//                .when(LootItemRandomChanceCondition.randomChance(0.5f))
+//                .add(LootItem.lootTableItem(VExItems.ARCHAIC_EYE))))
+//        );
+//
+//        add(Blocks.SUSPICIOUS_GRAVEL, LootTable.lootTable().withPool(applyExplosionCondition(VExItems.ARCHAIC_EYE, LootPool.lootPool()
+//                .setRolls(ConstantValue.exactly(1))
+//                .when(LootItemRandomChanceCondition.randomChance(0.5f))
+//                .add(LootItem.lootTableItem(VExItems.ARCHAIC_EYE))))
+//        );
+
+
+
+
+
+
     }
 }
