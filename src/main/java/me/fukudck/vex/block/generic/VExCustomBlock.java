@@ -1,4 +1,4 @@
-package me.fukudck.vex.blocks.generic;
+package me.fukudck.vex.block.generic;
 
 import eu.pb4.factorytools.api.block.FactoryBlock;
 import eu.pb4.factorytools.api.virtualentity.BlockModel;

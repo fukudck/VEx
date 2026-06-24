@@ -15,7 +15,7 @@ public class ViewerUtil {
     }
 
     public static void openJavaGui(ServerPlayer player, @Nullable WaystoneRecord record) {
-        JavaViewerGui gui = new JavaViewerGui(player, record);
+        WaystoneGui gui = new WaystoneGui(player, record);
         gui.open();
     }
 }

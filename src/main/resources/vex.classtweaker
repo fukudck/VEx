@@ -1,0 +1,3 @@
+classTweaker  v1  official
+
+accessible field net/minecraft/world/entity/boss/wither/WitherBoss bossEvent Lnet/minecraft/server/level/ServerBossEvent;

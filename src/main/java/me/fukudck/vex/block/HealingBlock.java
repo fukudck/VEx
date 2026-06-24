@@ -1,7 +1,6 @@
-package me.fukudck.vex.blocks;
+package me.fukudck.vex.block;
 
-import eu.pb4.polymer.blocks.api.*;
-import me.fukudck.vex.blocks.generic.VExCustomBlock;
+import me.fukudck.vex.block.generic.VExCustomBlock;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.entity.player.Player;

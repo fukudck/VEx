@@ -2,7 +2,7 @@ package me.fukudck.vex.items;
 
 import eu.pb4.polymer.core.api.item.SimplePolymerItem;
 import me.fukudck.vex.VEx;
-import me.fukudck.vex.blocks.AncientPortalFrame;
+import me.fukudck.vex.block.AncientPortalFrame;
 import me.fukudck.vex.mixin.accessor.EyeOfEnderEntityAccessor;
 import me.fukudck.vex.registries.VExBlocks;
 import net.minecraft.advancements.CriteriaTriggers;

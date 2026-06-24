@@ -1,4 +1,4 @@
-package me.fukudck.vex.entity.block;
+package me.fukudck.vex.blockentity;
 
 import me.fukudck.vex.VEx;
 import me.fukudck.vex.registries.VExBlockEntities;

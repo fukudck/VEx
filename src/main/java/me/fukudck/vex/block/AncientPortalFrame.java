@@ -1,4 +1,4 @@
-package me.fukudck.vex.blocks;
+package me.fukudck.vex.block;
 
 import com.google.common.base.Predicate;
 import com.google.common.base.Predicates;
@@ -8,8 +8,8 @@ import eu.pb4.factorytools.api.virtualentity.ItemDisplayElementUtil;
 import eu.pb4.polymer.virtualentity.api.ElementHolder;
 import eu.pb4.polymer.virtualentity.api.elements.ItemDisplayElement;
 import me.fukudck.vex.VEx;
-import me.fukudck.vex.blocks.generic.VExCustomBlock;
-import me.fukudck.vex.entity.block.AncientPortalFrameEntity;
+import me.fukudck.vex.block.generic.VExCustomBlock;
+import me.fukudck.vex.blockentity.AncientPortalFrameEntity;
 import me.fukudck.vex.items.VExEnderEye;
 import me.fukudck.vex.registries.VExBlocks;
 import net.fabricmc.fabric.api.networking.v1.context.PacketContext;
@@ -42,8 +42,6 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 import org.joml.Vector3f;
-
-import static me.fukudck.vex.VEx.MOD_ID;
 
 public class AncientPortalFrame extends VExCustomBlock.TexturedBlock implements EntityBlock, FactoryBlock {
     public static final BooleanProperty HAS_EYE = BlockStateProperties.EYE;

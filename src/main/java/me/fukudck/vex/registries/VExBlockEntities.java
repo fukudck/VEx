@@ -2,8 +2,8 @@ package me.fukudck.vex.registries;
 
 import eu.pb4.polymer.core.api.block.PolymerBlockUtils;
 import me.fukudck.vex.VEx;
-import me.fukudck.vex.entity.block.AncientPortalFrameEntity;
-import me.fukudck.vex.entity.block.WaystoneBlockEntity;
+import me.fukudck.vex.blockentity.AncientPortalFrameEntity;
+import me.fukudck.vex.blockentity.WaystoneBlockEntity;
 import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;

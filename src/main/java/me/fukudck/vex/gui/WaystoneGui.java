@@ -23,7 +23,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.List;
 import java.util.Objects;
 
-public class JavaViewerGui extends SimpleGui {
+public class WaystoneGui extends SimpleGui {
     private static final int ITEMS_PER_PAGE = 9 * 5;
     private final WaystoneRecord waystone;
     private int pageIndex = 0;
@@ -31,7 +31,7 @@ public class JavaViewerGui extends SimpleGui {
     private final List<WaystoneRecord> accessible;
     private final int maxPages;
 
-    public JavaViewerGui(ServerPlayer player, @Nullable WaystoneRecord waystone) {
+    public WaystoneGui(ServerPlayer player, @Nullable WaystoneRecord waystone) {
         super(MenuType.GENERIC_9x6, player, false);
         this.waystone = waystone;
 
