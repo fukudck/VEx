@@ -35,4 +35,22 @@ public abstract class WitherBossMixin {
         }
         if(mob.getInvulnerableTicks() > 0) mob.setDeltaMovement(Vec3.ZERO);
     }
+
+    @Inject(method = "performRangedAttack(ILnet/minecraft/world/entity/LivingEntity;)V", at = @At("HEAD"), cancellable = true)
+    private void vex$performRangedAttack(int headIndex, LivingEntity target, CallbackInfo ci) {
+        WitherBoss self = (WitherBoss) (Object) this;
+        if (!(self instanceof PolymerWitherEntity mob)) return;
+        if (mob.handleRangedAttackHead(headIndex, target)) ci.cancel();
+    }
+
+    @Inject(method = "performRangedAttack(IDDDZ)V", at = @At("HEAD"), cancellable = true)
+    private void vex$trackBlueSkull(int headIndex, double targetX, double targetY, double targetZ, boolean charged, CallbackInfo ci) {
+        WitherBoss self = (WitherBoss) (Object) this;
+        if (!(self instanceof PolymerWitherEntity mob)) return;
+        if (mob.shouldCancelRangedAttack()) {
+            ci.cancel();
+            return;
+        }
+        mob.setBlue(charged);
+    }
 }

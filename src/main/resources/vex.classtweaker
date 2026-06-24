@@ -1,3 +1,7 @@
 classTweaker  v1  official
 
 accessible field net/minecraft/world/entity/boss/wither/WitherBoss bossEvent Lnet/minecraft/server/level/ServerBossEvent;
+accessible field net/minecraft/world/entity/boss/wither/WitherBoss nextHeadUpdate [I
+accessible field net/minecraft/world/entity/boss/wither/WitherBoss destroyBlocksTick I
+accessible method net/minecraft/world/entity/boss/wither/WitherBoss performRangedAttack (ILnet/minecraft/world/entity/LivingEntity;)V
+accessible method net/minecraft/world/entity/boss/wither/WitherBoss performRangedAttack (IDDDZ)V
