@@ -1,5 +1,6 @@
 {
   "entity.vex.polymer_wither": "Wither",
+  "entity.vex.polymer_wither.enraged": "The Wither is enraged!",
 
   "item.vex.fluorite": "Fluorite",
   "item.vex.raw_fluorite": "Raw Fluorite",

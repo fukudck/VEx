@@ -1,4 +1,4 @@
-package me.fukudck.vex.blocks.generic;
+package me.fukudck.vex.block.generic;
 
 import eu.pb4.polymer.blocks.api.*;
 import me.fukudck.vex.mixin.accessor.PropertiesAccessor;

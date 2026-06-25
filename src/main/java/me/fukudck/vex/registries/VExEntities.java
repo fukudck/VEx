@@ -2,7 +2,7 @@ package me.fukudck.vex.registries;
 
 import eu.pb4.polymer.core.api.entity.PolymerEntityUtils;
 import me.fukudck.vex.VEx;
-import me.fukudck.vex.entity.PolymerWitherEntity;
+import me.fukudck.vex.entity.wither.PolymerWitherEntity;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;

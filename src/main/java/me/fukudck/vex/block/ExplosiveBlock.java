@@ -1,14 +1,7 @@
-package me.fukudck.vex.blocks;
+package me.fukudck.vex.block;
 
-import eu.pb4.polymer.blocks.api.*;
-import eu.pb4.polymer.core.api.block.SimplePolymerBlock;
-import me.fukudck.vex.VEx;
-import me.fukudck.vex.blocks.generic.VExCustomBlock;
-import net.fabricmc.fabric.api.networking.v1.context.PacketContext;
-import net.minecraft.resources.Identifier;
+import me.fukudck.vex.block.generic.VExCustomBlock;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.core.BlockPos;
