@@ -93,7 +93,7 @@ public class WitherSlamAttackGoal  extends Goal {
             }
             else if(slamTime > 50) mob.setDeltaMovement(0d, -0.2d, 0d);
             else {
-                mob.level().explode(mob, mob.damageSources().explosion(mob, mob), new ExplosionDamageCalculator(), mob.position(), 3f, false, Level.ExplosionInteraction.MOB);
+                mob.level().explode(mob, mob.damageSources().explosion(mob, mob), new ExplosionDamageCalculator(), mob.position(), 2f, false, Level.ExplosionInteraction.MOB);
                 if(mob.level().getDifficulty().getId() > 1 || mob.getHealth() < mob.getMaxHealth() * 0.3333f) {
                     AreaEffectCloud aoe = new AreaEffectCloud(mob.level(), mob.position().x(), mob.position().y(), mob.position().z());
                     aoe.setOwner(mob);

@@ -24,7 +24,6 @@ import net.minecraft.world.entity.ai.goal.RangedAttackGoal;
 import net.minecraft.world.entity.boss.wither.WitherBoss;
 import net.minecraft.world.level.ExplosionDamageCalculator;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
@@ -37,19 +36,18 @@ import java.util.Arrays;
  * so the mod owns it. {@link PolymerEntity} makes it appear to vanilla clients as a
  * regular wither, since the synched data layout is inherited unchanged from
  * {@link WitherBoss}.
- *
- * Wither combat rework adapted from Mob AI Tweaks by n0t_UN_Owen/NotUnaNancyOwen
- * (MIT/CC0-1.0), scoped to this Polymer entity.
  */
 public class PolymerWitherEntity extends WitherBoss implements PolymerEntity {
 
-    private static final int EXTENDED_DEATH_TICKS = 200;
+    private static final int EXTENDED_DEATH_TICKS = 80;
 
     private final int[] headAttacksCounter = new int[] {0, 0, 0, 0};
     private int slamTime;
     private int chargeTime;
     private boolean blue;
     private boolean enraged;
+    private int deathSeqTicks = -1;
+    private boolean finishingDeath;
     private DamageSource lastDamageSource;
 
     public PolymerWitherEntity(EntityType<? extends WitherBoss> type, Level level) {
@@ -79,6 +77,10 @@ public class PolymerWitherEntity extends WitherBoss implements PolymerEntity {
 
     @Override
     protected void customServerAiStep(ServerLevel level) {
+        if (deathSeqTicks >= 0) {
+            tickDeathSequence(level);
+            return;
+        }
         float healthBeforeTick = getHealth();
         boolean suppressPassiveHeal = getInvulnerableTicks() <= 0 && getTarget() != null && !isEnraged();
         super.customServerAiStep(level);
@@ -145,6 +147,7 @@ public class PolymerWitherEntity extends WitherBoss implements PolymerEntity {
 
     @Override
     public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
+        if (deathSeqTicks >= 0 && !finishingDeath) return false;
         lastDamageSource = source;
         if (destroyBlocksTick >= 20) destroyBlocksTick = 0;
         if (shouldIgnoreDamage(level, source)) return false;
@@ -165,51 +168,60 @@ public class PolymerWitherEntity extends WitherBoss implements PolymerEntity {
 
     @Override
     public void die(DamageSource damageSource) {
+        if (finishingDeath || damageSource.is(DamageTypes.GENERIC_KILL)) {
+            lastDamageSource = damageSource;
+            super.die(damageSource);
+            return;
+        }
         lastDamageSource = damageSource;
-        bossEvent.setVisible(false);
-        bossEvent.removeAllPlayers();
-        setTarget(null);
-        for (int i = 0; i < 3; i++) setAlternativeTarget(i, 0);
-        super.die(damageSource);
+        if (deathSeqTicks < 0) {
+            deathSeqTicks = 0;
+            bossEvent.setProgress(0.0F);
+            setTarget(null);
+            for (int i = 0; i < 3; i++) setAlternativeTarget(i, 0);
+            getNavigation().stop();
+            goalSelector.getAvailableGoals().forEach(goal -> goal.stop());
+            targetSelector.getAvailableGoals().forEach(goal -> goal.stop());
+            setNoGravity(true);
+        }
+        setHealth(1.0F);
     }
 
     @Override
     protected void tickDeath() {
-        if (lastDamageSource == null || lastDamageSource.is(DamageTypes.GENERIC_KILL)) {
-            super.tickDeath();
-            return;
-        }
-        getNavigation().stop();
-        Vec3 movement = getDeltaMovement();
-        setDeltaMovement(-movement.x(), 0.1D, -movement.z());
-        goalSelector.getAvailableGoals().forEach(goal -> goal.stop());
-        targetSelector.getAvailableGoals().forEach(goal -> goal.stop());
-        if (level().isClientSide()) {
-            hurtTime = getRandom().nextIntBetweenInclusive(1, 9);
-            level().addParticle(ParticleTypes.EXPLOSION, getX() + getRandom().nextIntBetweenInclusive(-3, 3), (getEyeY() + getY()) * 0.5D + getRandom().nextIntBetweenInclusive(-3, 3), getZ() + getRandom().nextIntBetweenInclusive(-3, 3), 0.0D, 0.0D, 0.0D);
-            level().addParticle(ParticleTypes.EXPLOSION, getX() + getRandom().nextIntBetweenInclusive(-3, 3), (getEyeY() + getY()) * 0.5D + getRandom().nextIntBetweenInclusive(-3, 3), getZ() + getRandom().nextIntBetweenInclusive(-3, 3), 0.0D, 0.0D, 0.0D);
-            return;
-        }
-        if (!(level() instanceof ServerLevel serverLevel)) return;
-        if (++deathTime % 10 == 0) {
-            if (shouldDropExperience() && lastDamageSource.getEntity() != null) dropExperience(serverLevel, lastDamageSource.getEntity());
-            performRangedAttack(getRandom().nextInt(4), getX() + getRandom().nextIntBetweenInclusive(-100, 100), getY() + getRandom().nextIntBetweenInclusive(-100, 100), getZ() + getRandom().nextIntBetweenInclusive(-100, 100), getRandom().nextBoolean());
-        }
-        if (deathTime == EXTENDED_DEATH_TICKS - 1) {
-            level().explode(this, damageSources().explosion(this, this), new ExplosionDamageCalculator(), position(), 8.0F, false, Level.ExplosionInteraction.MOB);
-            if (!isSilent()) playSound(SoundEvents.WITHER_DEATH, getSoundVolume() * 1.3F, getVoicePitch());
-        }
-        else if (!isRemoved() && deathTime >= EXTENDED_DEATH_TICKS) {
-            super.dropAllDeathLoot(serverLevel, lastDamageSource);
-            gameEvent(GameEvent.ENTITY_DIE);
-            remove(RemovalReason.KILLED);
-        }
+        super.tickDeath();
     }
 
-    @Override
-    protected void dropAllDeathLoot(ServerLevel level, DamageSource damageSource) {
-        if (lastDamageSource != null && deathTime < EXTENDED_DEATH_TICKS) return;
-        super.dropAllDeathLoot(level, damageSource);
+    private void tickDeathSequence(ServerLevel level) {
+        deathSeqTicks++;
+        setHealth(1.0F);
+        setDeltaMovement(Vec3.ZERO);
+        getNavigation().stop();
+
+        if (deathSeqTicks % 6 == 1) {
+            level.broadcastDamageEvent(this, damageSources().generic());
+        }
+        for (int i = 0; i < 4; i++) {
+            double x = getX() + (getRandom().nextDouble() - 0.5D) * 2.5D;
+            double y = getY() + getRandom().nextDouble() * 3.5D;
+            double z = getZ() + (getRandom().nextDouble() - 0.5D) * 2.5D;
+            level.sendParticles(ParticleTypes.EXPLOSION, x, y, z, 1, 0.0D, 0.0D, 0.0D, 0.0D);
+        }
+        if (deathSeqTicks % 4 == 0) {
+            level.sendParticles(ParticleTypes.EXPLOSION_EMITTER, getX(), getY() + 1.5D, getZ(), 1, 0.0D, 0.0D, 0.0D, 0.0D);
+            for (int i = 0; i < 2; i++) {
+                performRangedAttack(getRandom().nextInt(4), getX() + getRandom().nextIntBetweenInclusive(-100, 100), getY() + getRandom().nextIntBetweenInclusive(-100, 100), getZ() + getRandom().nextIntBetweenInclusive(-100, 100), getRandom().nextBoolean());
+            }
+            if (!isSilent()) level.levelEvent(null, 1024, blockPosition(), 0);
+        }
+        if (deathSeqTicks >= EXTENDED_DEATH_TICKS) {
+            level.explode(this, damageSources().explosion(this, this), new ExplosionDamageCalculator(), position().add(0.0D, 1.0D, 0.0D), 8.0F, false, Level.ExplosionInteraction.MOB);
+            level.sendParticles(ParticleTypes.EXPLOSION_EMITTER, getX(), getY() + 1.0D, getZ(), 6, 1.2D, 1.2D, 1.2D, 0.0D);
+            if (!isSilent()) playSound(SoundEvents.WITHER_DEATH, getSoundVolume() * 1.3F, getVoicePitch());
+            finishingDeath = true;
+            setNoGravity(false);
+            kill(level);
+        }
     }
 
     @Override
@@ -263,6 +275,7 @@ public class PolymerWitherEntity extends WitherBoss implements PolymerEntity {
                 || source.is(DamageTypes.LAVA)
                 || source.is(DamageTypes.WITHER)
                 || source.is(DamageTypeTags.WITHER_IMMUNE_TO)
+                || source.is(DamageTypes.FALL)
                 || source.getEntity() == this
                 || source.getDirectEntity() == this
                 || source.getEntity() instanceof WitherBoss;
