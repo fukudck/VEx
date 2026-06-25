@@ -1,0 +1,60 @@
+{
+  "targets": ["minecraft:ingredients"],
+  "additions": [
+    {
+      "items": [
+        {
+          "id":"minecraft:structure_block",
+          "count": 1,
+          "components": {
+            "minecraft:item_name": "{\"translate\":\"vex:item.deformation_key\"}",
+            "minecraft:item_model": "vex:deformation_key",
+            "minecraft:custom_data": "{ctc:{id:\"deformation_key\",from:\"vex:deformation\",traits:{\"item\":1b}},smithed:{ignore:{functionality:1b,crafting:1b}},vex:{deformation:{deformation_key:2b}}}",
+            "minecraft:rarity": "common",
+            "minecraft:max_stack_size": 16
+          }
+		}
+      ],
+	  "before": false,
+	  "predicate": {
+	    "type": "items_match",
+	    "items": [
+	      "minecraft:ominous_trial_key"
+	    ]
+	  }
+    },
+	{
+      "items": [
+        {
+          "id":"minecraft:enderman_spawn_egg",
+          "count": 1,
+          "components": {
+            "minecraft:item_name": "{\"translate\":\"vex:trim_pattern.transgression\"}",
+            "minecraft:lore": [
+              "{\"color\":\"gray\",\"italic\":false,\"translate\":\"item.minecraft.smithing_template\"}",
+              "{\"text\":\"\"}",
+              "{\"color\":\"gray\",\"italic\":false,\"translate\":\"item.minecraft.smithing_template.applies_to\"}",
+              "[{\"italic\":false,\"text\":\" \"},{\"color\":\"blue\",\"translate\":\"item.minecraft.smithing_template.armor_trim.applies_to\"}]",
+              "{\"color\":\"gray\",\"italic\":false,\"translate\":\"item.minecraft.smithing_template.ingredients\"}",
+              "[{\"italic\":false,\"text\":\" \"},{\"color\":\"blue\",\"translate\":\"item.minecraft.smithing_template.armor_trim.ingredients\"}]"
+            ],
+            "minecraft:rarity": "rare",
+            "minecraft:item_model": "vex:transgression_armor_trim",
+            "minecraft:custom_data": "{ctc:{id:\"transgression_armor_trim\",from:\"vex:deformation\",traits:{\"item\":1b,\"armor_trim\":1b,\"smithing_template\":1b,\"armor_trim_smithing_template\":1b,\"smithing_template/armor_trim\":1b}},smithed:{ignore:{functionality:1b,crafting:1b}},vex:{deformation:{transgression_armor_trim:2b}}}",
+            "minecraft:entity_data": {
+              "id": "minecraft:marker",
+              "Tags":["global.ignore","global.ignore.pos","global.ignore.kill","global.ignore.gui","vex.transgression_armor_trim_used"]
+            }
+          }
+		}
+      ],
+	  "before": false,
+	  "predicate": {
+	    "type": "items_match",
+	    "items": [
+	      "minecraft:spire_armor_trim_smithing_template"
+	    ]
+	  }
+    }
+  ]
+}

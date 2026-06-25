@@ -1,0 +1,8 @@
+{
+  "asset_id": "vex:transgression",
+  "description": {
+    "translate": "vex:trim_pattern.transgression"
+  },
+  "template_item": "minecraft:enderman_spawn_egg",
+  "decal": false
+}

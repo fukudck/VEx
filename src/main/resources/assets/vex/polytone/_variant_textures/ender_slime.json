@@ -1,0 +1,8 @@
+{
+   "targets": ["minecraft:slime_block"],
+   "textures": {
+      "minecraft:block/slime_block": {
+         "vex:deformation": "vex:block/ctm/ender_slime"
+      }
+   }
+}

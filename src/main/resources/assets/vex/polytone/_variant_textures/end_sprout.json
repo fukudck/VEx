@@ -1,0 +1,8 @@
+{
+   "targets": ["minecraft:brown_mushroom"],
+   "textures": {
+      "minecraft:block/brown_mushroom": {
+         "vex:deformation": "vex:block/ctm/end_sprout"
+      }
+   }
+}

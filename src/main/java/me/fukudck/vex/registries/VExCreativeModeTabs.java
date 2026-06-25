@@ -17,6 +17,8 @@ public class VExCreativeModeTabs {
                     .displayItems((parameters, output) -> {
                         output.accept(VExItems.FLUORITE);
                         output.accept(VExItems.RAW_FLUORITE);
+                        output.accept(VExItems.DEFORMATION_KEY);
+                        output.accept(VExItems.TRANSGRESSION_ARMOR_TRIM);
 
                         output.accept(VExItems.AMBER_EYE);
                         output.accept(VExItems.ELDER_EYE);
@@ -37,6 +39,7 @@ public class VExCreativeModeTabs {
 
                         output.accept(VExBlocks.EXPLOSIVE_DIRT);
                         output.accept(VExBlocks.HEALING_CRYSTAL);
+                        output.accept(VExBlocks.DEFORMATION_ENTRANCE);
 
                     }).build());
 

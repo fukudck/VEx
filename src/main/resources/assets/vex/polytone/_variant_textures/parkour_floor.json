@@ -1,0 +1,8 @@
+{
+   "targets": ["minecraft:black_wool"],
+   "textures": {
+      "minecraft:block/black_wool": {
+         "vex:deformation": "vex:block/ctm/parkour_floor"
+      }
+   }
+}

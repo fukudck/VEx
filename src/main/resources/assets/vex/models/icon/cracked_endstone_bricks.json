@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "vex:item/icon_cracked_endstone_bricks"
+  }
+}

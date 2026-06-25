@@ -1,0 +1,18 @@
+{
+  "type": "vex:deformation",
+  "generator": {
+    "type": "minecraft:flat",
+    "settings": {
+      "biome": "vex:deformation",
+      "lakes": false,
+      "features": false,
+      "layers": [
+        {
+          "block": "minecraft:bedrock",
+          "height": 64
+        }
+      ],
+      "structure_overrides": []
+    }
+  }
+}

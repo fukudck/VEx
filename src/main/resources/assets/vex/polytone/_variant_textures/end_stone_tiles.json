@@ -1,0 +1,14 @@
+{
+   "targets": ["minecraft:sandstone","minecraft:sandstone_slab","minecraft:sandstone_stairs","minecraft:sandstone_wall"],
+   "textures": {
+      "minecraft:block/sandstone": {
+         "vex:deformation": "vex:block/ctm/end_stone_tiles"
+      },
+      "minecraft:block/sandstone_top": {
+         "vex:deformation": "vex:block/ctm/end_stone_tiles"
+      },
+      "minecraft:block/sandstone_bottom": {
+         "vex:deformation": "vex:block/ctm/end_stone_tiles"
+      }
+   }
+}

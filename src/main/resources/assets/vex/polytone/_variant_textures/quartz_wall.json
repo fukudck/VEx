@@ -1,0 +1,8 @@
+{
+   "targets": ["minecraft:andesite_wall"],
+   "textures": {
+      "minecraft:block/andesite": {
+         "vex:deformation": "vex:block/ctm/quartz_block"
+      }
+   }
+}

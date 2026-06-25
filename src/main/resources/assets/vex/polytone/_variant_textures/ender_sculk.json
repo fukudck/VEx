@@ -1,0 +1,8 @@
+{
+   "targets": ["minecraft:sculk"],
+   "textures": {
+      "minecraft:block/sculk": {
+         "vex:deformation": "vex:block/ctm/ender_sculk"
+      }
+   }
+}

@@ -1,0 +1,11 @@
+{
+   "targets": ["minecraft:verdant_froglight"],
+   "textures": {
+      "minecraft:block/verdant_froglight_top": {
+         "vex:deformation": "vex:block/ctm/enderly_bulb"
+      },
+      "minecraft:block/verdant_froglight_side": {
+         "vex:deformation": "vex:block/ctm/enderly_bulb"
+      }
+   }
+}

@@ -1,0 +1,13 @@
+{
+  "asset_id": "vex:decision",
+  "width": 4,
+  "height": 2,
+  "title": {
+    "translate": "vex:painting.decision",
+    "color": "dark_purple"
+  },
+  "author": {
+    "text": "_Sasha_Lapa_",
+    "color": "gray"
+  }
+}

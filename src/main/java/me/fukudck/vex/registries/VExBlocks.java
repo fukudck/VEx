@@ -7,6 +7,7 @@ import eu.pb4.polymer.core.api.item.PolymerBlockItem;
 import me.fukudck.vex.VEx;
 import me.fukudck.vex.blocks.AncientPortalFrame;
 import me.fukudck.vex.blocks.ExplosiveBlock;
+import me.fukudck.vex.blocks.DeformationEntranceBlock;
 import me.fukudck.vex.blocks.HealingBlock;
 import me.fukudck.vex.blocks.Waystone;
 import me.fukudck.vex.blocks.generic.VExCustomBlock;
@@ -146,6 +147,14 @@ public class VExBlocks {
             true
     );
 
+
+    public static final DeformationEntranceBlock DEFORMATION_ENTRANCE = register(
+            "deformation_entrance",
+            DeformationEntranceBlock::new,
+            BlockBehaviour.Properties.of().sound(SoundType.AMETHYST).strength(8.0f).lightLevel(s -> 7),
+            true,
+            false
+    );
     public static final AncientPortalFrame ANCIENT_PORTAL_FRAME = register(
             "ancient_portal_frame",
             AncientPortalFrame::new,

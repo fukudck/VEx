@@ -1,0 +1,17 @@
+{
+   "targets": ["minecraft:grass_block"],
+   "textures": {
+      "minecraft:block/grass_block_side_overlay": {
+         "vex:deformation": "vex:block/ctm/grassed_end_stone/overlay"
+      },
+      "minecraft:block/grass_block_side": {
+         "vex:deformation": "vex:block/ctm/grassed_end_stone/side"
+      },
+      "minecraft:block/grass_block_snow": {
+         "vex:deformation": "vex:block/ctm/grassed_end_stone/snowed_side"
+      },
+	  "minecraft:block/dirt": {
+         "vex:deformation": "vex:block/ctm/end_stone"
+      }
+   }
+}

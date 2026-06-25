@@ -1,0 +1,8 @@
+{
+   "targets": ["minecraft:black_glazed_terracotta"],
+   "textures": {
+      "minecraft:block/black_glazed_terracotta": {
+         "vex:deformation": "vex:block/ctm/darkness_glazed_tiles"
+      }
+   }
+}

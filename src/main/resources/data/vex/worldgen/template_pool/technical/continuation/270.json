@@ -1,0 +1,27 @@
+{
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "projection": "rigid",
+        "location": "vex:technical/continuation/east/1",
+        "processors": {
+          "processors": []
+        }
+      }
+    },
+	{
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "projection": "rigid",
+        "location": "vex:technical/continuation/east/2",
+        "processors": {
+          "processors": []
+        }
+      }
+    }
+  ]
+}

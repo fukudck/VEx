@@ -1,0 +1,49 @@
+{
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "projection": "rigid",
+        "location": "vex:technical/completion/east/1",
+        "processors": {
+          "processors": []
+        }
+      }
+    },
+	{
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "projection": "rigid",
+        "location": "vex:technical/completion/east/2",
+        "processors": {
+          "processors": []
+        }
+      }
+    },
+	{
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "projection": "rigid",
+        "location": "vex:technical/completion/east/3",
+        "processors": {
+          "processors": []
+        }
+      }
+    },
+	{
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "projection": "rigid",
+        "location": "vex:technical/completion/east/4",
+        "processors": {
+          "processors": []
+        }
+      }
+    }
+  ]
+}

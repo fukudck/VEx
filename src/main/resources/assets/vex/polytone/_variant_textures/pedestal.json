@@ -1,0 +1,14 @@
+{
+   "targets": ["minecraft:reinforced_deepslate"],
+   "textures": {
+      "minecraft:block/reinforced_deepslate_bottom": {
+         "vex:deformation": "vex:block/ctm/pedestal/bottom"
+      },
+	  "minecraft:block/reinforced_deepslate_side": {
+         "vex:deformation": "vex:block/ctm/pedestal/side"
+      },
+	  "minecraft:block/reinforced_deepslate_top": {
+         "vex:deformation": "vex:block/ctm/pedestal/top"
+      }
+   }
+}

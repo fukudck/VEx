@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/brown_mushroom",
+  "textures": {
+    "layer0": "vex:item/icon_end_sprout"
+  }
+}

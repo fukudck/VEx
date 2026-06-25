@@ -1,0 +1,11 @@
+{
+   "targets": ["minecraft:birch_slab","minecraft:birch_stairs","minecraft:birch_fence","minecraft:birch_fence_gate","minecraft:dirt"],
+   "textures": {
+      "minecraft:block/birch_planks": {
+         "vex:deformation": "vex:block/ctm/end_stone"
+      },
+	  "minecraft:block/dirt": {
+         "vex:deformation": "vex:block/ctm/end_stone"
+      }
+   }
+}

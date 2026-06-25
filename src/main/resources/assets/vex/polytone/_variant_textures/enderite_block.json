@@ -1,0 +1,8 @@
+{
+   "targets": ["minecraft:diamond_block"],
+   "textures": {
+      "minecraft:block/diamond_block": {
+         "vex:deformation": "vex:block/ctm/enderite_block/0"
+      }
+   }
+}

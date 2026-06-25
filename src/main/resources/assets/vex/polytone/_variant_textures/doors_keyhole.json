@@ -1,0 +1,14 @@
+{
+   "targets": ["minecraft:dropper"],
+   "textures": {
+      "minecraft:block/dropper_front": {
+         "vex:deformation": "vex:block/ctm/doors_keyhole/face"
+      },
+	  "minecraft:block/furnace_side": {
+         "vex:deformation": "vex:block/ctm/doors_keyhole/side"
+      },
+	  "minecraft:block/furnace_top": {
+         "vex:deformation": "vex:block/ctm/doors_keyhole/side"
+      }
+   }
+}

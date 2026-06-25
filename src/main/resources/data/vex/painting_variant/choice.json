@@ -1,0 +1,13 @@
+{
+  "asset_id": "vex:choice",
+  "width": 2,
+  "height": 2,
+  "title": {
+    "translate": "vex:painting.choice",
+    "color": "dark_purple"
+  },
+  "author": {
+    "text": "_Sasha_Lapa_",
+    "color": "gray"
+  }
+}

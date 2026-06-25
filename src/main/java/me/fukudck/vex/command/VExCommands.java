@@ -4,12 +4,16 @@ import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.Message;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import me.fukudck.vex.VEx;
+import me.fukudck.vex.deformation.DeformationRuntime;
+import me.fukudck.vex.deformation.DeformationTeleporter;
 import me.fukudck.vex.storage.WaystoneRecord;
 import me.fukudck.vex.storage.WaystoneStorage;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerPlayer;
 
 import java.util.Map;
 
@@ -71,6 +75,67 @@ public class VExCommands {
                                                     ), true);
                                                     return 1;
                                                 })
+                                        )
+                                )
+                        )
+        );
+        dispatcher.register(
+                Commands.literal("vex")
+                        .then(Commands.literal("deformation")
+                                .then(Commands.literal("enter")
+                                        .executes(ctx -> {
+                                            ServerPlayer player = ctx.getSource().getPlayerOrException();
+                                            return DeformationTeleporter.enter(player, player.blockPosition()) ? 1 : 0;
+                                        })
+                                        .then(Commands.argument("player", EntityArgument.player())
+                                                .executes(ctx -> {
+                                                    ServerPlayer player = EntityArgument.getPlayer(ctx, "player");
+                                                    return DeformationTeleporter.enter(player, player.blockPosition()) ? 1 : 0;
+                                                })
+                                        )
+                                )
+                                .then(Commands.literal("leave")
+                                        .executes(ctx -> {
+                                            ServerPlayer player = ctx.getSource().getPlayerOrException();
+                                            return DeformationTeleporter.leave(player) ? 1 : 0;
+                                        })
+                                        .then(Commands.argument("player", EntityArgument.player())
+                                                .executes(ctx -> {
+                                                    ServerPlayer player = EntityArgument.getPlayer(ctx, "player");
+                                                    return DeformationTeleporter.leave(player) ? 1 : 0;
+                                                })
+                                        )
+                                )
+                                .then(Commands.literal("fever")
+                                        .then(Commands.literal("get")
+                                                .executes(ctx -> {
+                                                    ServerPlayer player = ctx.getSource().getPlayerOrException();
+                                                    ctx.getSource().sendSuccess(() -> Component.literal("End Fever: " + DeformationRuntime.getEndFever(player)), false);
+                                                    return DeformationRuntime.getEndFever(player);
+                                                })
+                                                .then(Commands.argument("player", EntityArgument.player())
+                                                        .executes(ctx -> {
+                                                            ServerPlayer player = EntityArgument.getPlayer(ctx, "player");
+                                                            ctx.getSource().sendSuccess(() -> Component.literal(player.getName().getString() + " End Fever: " + DeformationRuntime.getEndFever(player)), false);
+                                                            return DeformationRuntime.getEndFever(player);
+                                                        })
+                                                )
+                                        )
+                                        .then(Commands.literal("reset")
+                                                .executes(ctx -> {
+                                                    ServerPlayer player = ctx.getSource().getPlayerOrException();
+                                                    DeformationRuntime.resetEndFever(player);
+                                                    ctx.getSource().sendSuccess(() -> Component.literal("End Fever reset"), true);
+                                                    return 1;
+                                                })
+                                                .then(Commands.argument("player", EntityArgument.player())
+                                                        .executes(ctx -> {
+                                                            ServerPlayer player = EntityArgument.getPlayer(ctx, "player");
+                                                            DeformationRuntime.resetEndFever(player);
+                                                            ctx.getSource().sendSuccess(() -> Component.literal("End Fever reset for " + player.getName().getString()), true);
+                                                            return 1;
+                                                        })
+                                                )
                                         )
                                 )
                         )

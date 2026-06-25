@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "vex:item/icon_polished_purpur_block"
+  }
+}

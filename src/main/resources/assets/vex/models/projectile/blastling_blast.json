@@ -1,0 +1,45 @@
+{
+	"credit": "Made with Blockbench",
+	"textures": {
+		"0": "vex:item/projectile_blastling_blast",
+		"particle": "vex:item/projectile_blastling_blast"
+	},
+	"elements": [
+		{
+			"from": [6.5, 0, 0],
+			"to": [9.5, 3, 3],
+			"rotation": {"angle": 0, "axis": "y", "origin": [6, 0, 0]},
+			"faces": {
+				"north": {"uv": [0, 0, 3, 3], "texture": "#0"},
+				"east": {"uv": [0, 3, 3, 6], "texture": "#0"},
+				"south": {"uv": [3, 0, 6, 3], "texture": "#0"},
+				"west": {"uv": [3, 3, 6, 6], "texture": "#0"},
+				"up": {"uv": [3, 9, 0, 6], "texture": "#0"},
+				"down": {"uv": [9, 0, 6, 3], "texture": "#0"}
+			}
+		},
+		{
+			"name": "trail",
+			"from": [6.5, 0, 3],
+			"to": [9.5, 3, 8],
+			"rotation": {"angle": 0, "axis": "y", "origin": [6, 0, 3]},
+			"faces": {
+				"north": {"uv": [8, 13, 11, 16], "texture": "#0"},
+				"east": {"uv": [11, 13, 16, 16], "texture": "#0"},
+				"south": {"uv": [8, 10, 11, 13], "texture": "#0"},
+				"west": {"uv": [11, 10, 16, 13], "texture": "#0"},
+				"up": {"uv": [13, 5, 16, 10], "texture": "#0"},
+				"down": {"uv": [10, 5, 13, 10], "texture": "#0"}
+			}
+		}
+	],
+	"display": {
+		"head": {
+			"translation": [0, 6.5, 2.25]
+		},
+		"fixed": {
+			"translation": [0, 12, 8.5],
+			"scale": [1.5, 1.5, 1.5]
+		}
+	}
+}

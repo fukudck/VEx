@@ -128,6 +128,19 @@ public class VExItems {
 
 
 
+
+    public static final SimplePolymerItem DEFORMATION_KEY = registerItem(
+            "deformation_key",
+            SimplePolymerItem::new,
+            new SimplePolymerItem.Properties()
+    );
+
+    public static final SimplePolymerItem TRANSGRESSION_ARMOR_TRIM = registerItem(
+            "transgression_armor_trim",
+            SimplePolymerItem::new,
+            new SimplePolymerItem.Properties()
+    );
+
     // Dùng chung cho mọi item kế thừa SimplePolymerItem
     private static <T extends SimplePolymerItem> T registerItem(
             String name,
@@ -152,6 +165,8 @@ public class VExItems {
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS).register(output -> {
             output.accept(FLUORITE);
             output.accept(RAW_FLUORITE);
+            output.accept(DEFORMATION_KEY);
+            output.accept(TRANSGRESSION_ARMOR_TRIM);
         });
     }
 }

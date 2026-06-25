@@ -1,0 +1,11 @@
+{
+   "targets": ["minecraft:redstone_lamp"],
+   "textures": {
+      "minecraft:block/redstone_lamp": {
+         "vex:deformation": "vex:block/ctm/ender_lamp"
+      },
+      "minecraft:block/redstone_lamp_on": {
+         "vex:deformation": "vex:block/ctm/ender_lamp_on"
+      }
+   }
+}

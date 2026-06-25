@@ -1,0 +1,8 @@
+{
+   "targets": ["minecraft:purple_glazed_terracotta"],
+   "textures": {
+      "minecraft:block/purple_glazed_terracotta": {
+         "vex:deformation": "vex:block/ctm/purpur_glazed_tiles"
+      }
+   }
+}
