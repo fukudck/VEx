@@ -1,6 +1,6 @@
 package me.fukudck.vex.mixin;
 
-import me.fukudck.vex.registries.VExEntities;
+import me.fukudck.vex.registry.VExEntities;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;

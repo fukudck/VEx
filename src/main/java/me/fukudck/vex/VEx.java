@@ -3,12 +3,12 @@ package me.fukudck.vex;
 import eu.pb4.polymer.resourcepack.api.PolymerResourcePackUtils;
 import eu.pb4.polymer.resourcepack.extras.api.ResourcePackExtras;
 import me.fukudck.vex.command.VExCommands;
-import me.fukudck.vex.events.VExLootTableEvents;
-import me.fukudck.vex.registries.VExBlockEntities;
-import me.fukudck.vex.registries.VExBlocks;
-import me.fukudck.vex.registries.VExEntities;
-import me.fukudck.vex.registries.VExCreativeModeTabs;
-import me.fukudck.vex.registries.VExItems;
+import me.fukudck.vex.event.VExLootTableEvents;
+import me.fukudck.vex.registry.VExBlockEntities;
+import me.fukudck.vex.registry.VExBlocks;
+import me.fukudck.vex.registry.VExEntities;
+import me.fukudck.vex.registry.VExCreativeModeTabs;
+import me.fukudck.vex.registry.VExItems;
 import net.fabricmc.api.ModInitializer;
 
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;

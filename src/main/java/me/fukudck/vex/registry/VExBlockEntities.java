@@ -1,4 +1,4 @@
-package me.fukudck.vex.registries;
+package me.fukudck.vex.registry;
 
 import eu.pb4.polymer.core.api.block.PolymerBlockUtils;
 import me.fukudck.vex.VEx;

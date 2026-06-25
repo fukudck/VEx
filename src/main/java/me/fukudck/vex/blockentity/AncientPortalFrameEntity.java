@@ -1,7 +1,7 @@
 package me.fukudck.vex.blockentity;
 
 import me.fukudck.vex.VEx;
-import me.fukudck.vex.registries.VExBlockEntities;
+import me.fukudck.vex.registry.VExBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;

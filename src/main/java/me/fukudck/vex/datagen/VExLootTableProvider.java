@@ -1,6 +1,6 @@
 package me.fukudck.vex.datagen;
 
-import me.fukudck.vex.registries.VExBlocks;
+import me.fukudck.vex.registry.VExBlocks;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricBlockLootSubProvider;
 import net.minecraft.core.HolderLookup;

@@ -1,4 +1,4 @@
-package me.fukudck.vex.registries;
+package me.fukudck.vex.registry;
 
 import eu.pb4.factorytools.api.block.MultiBlock;
 import eu.pb4.factorytools.api.item.MultiBlockItem;

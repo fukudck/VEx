@@ -1,7 +1,7 @@
 package me.fukudck.vex.blockentity;
 
 import me.fukudck.vex.block.Waystone;
-import me.fukudck.vex.registries.VExBlockEntities;
+import me.fukudck.vex.registry.VExBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;

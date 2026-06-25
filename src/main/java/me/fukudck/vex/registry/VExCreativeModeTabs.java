@@ -1,4 +1,4 @@
-package me.fukudck.vex.registries;
+package me.fukudck.vex.registry;
 
 import me.fukudck.vex.VEx;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;

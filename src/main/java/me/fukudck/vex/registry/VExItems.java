@@ -1,9 +1,9 @@
-package me.fukudck.vex.registries;
+package me.fukudck.vex.registry;
 
 import eu.pb4.polymer.core.api.item.SimplePolymerItem;
 import me.fukudck.vex.VEx;
-import me.fukudck.vex.items.FluoriteItem;
-import me.fukudck.vex.items.VExEnderEye;
+import me.fukudck.vex.item.FluoriteItem;
+import me.fukudck.vex.item.VExEnderEye;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;

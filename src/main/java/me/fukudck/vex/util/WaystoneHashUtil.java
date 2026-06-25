@@ -10,7 +10,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.Level;
 
-public class HashUtil {
+public class WaystoneHashUtil {
     public static String waystoneIdentifier(BlockPos pos, ResourceKey<Level> world) {
         return String.format("<x:%s, y:%s, z:%s, w:%s>", pos.getX(), pos.getY(), pos.getZ(), world.identifier());
     }

@@ -13,7 +13,7 @@ import me.fukudck.vex.gui.ViewerUtil;
 import me.fukudck.vex.storage.PlayerData;
 import me.fukudck.vex.storage.WaystoneRecord;
 import me.fukudck.vex.storage.WaystoneStorage;
-import me.fukudck.vex.util.HashUtil;
+import me.fukudck.vex.util.WaystoneHashUtil;
 import net.fabricmc.fabric.api.networking.v1.context.PacketContext;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -70,7 +70,7 @@ public class Waystone extends MultiBlock implements FactoryBlock, EntityBlock {
         }
         BlockPos centerPos = getCenter(state, pos);
         WaystoneRecord record = WaystoneStorage.getServerState(level.getServer())
-                .getWaystone(HashUtil.getHash(centerPos.immutable(), level.dimension()));
+                .getWaystone(WaystoneHashUtil.getHash(centerPos.immutable(), level.dimension()));
 
         // Unclaimed or unprotected: anyone can break
         if (record == null || !record.getAccessSettings().isProtected()) {
@@ -106,7 +106,7 @@ public class Waystone extends MultiBlock implements FactoryBlock, EntityBlock {
         assert server != null;
 
         WaystoneStorage storage = WaystoneStorage.getServerState(server);
-        WaystoneRecord record = storage.getWaystone(HashUtil.getHash(pos.immutable(), world.dimension()));
+        WaystoneRecord record = storage.getWaystone(WaystoneHashUtil.getHash(pos.immutable(), world.dimension()));
 
         if (record != null) {
             storage.destroyWaystone(record);
@@ -132,7 +132,7 @@ public class Waystone extends MultiBlock implements FactoryBlock, EntityBlock {
         WaystoneStorage storage = WaystoneStorage.getServerState(server);
         PlayerData playerData = WaystoneStorage.getPlayerState(serverPlayer);
 
-        String waystoneHash = HashUtil.getHash(centerPos.immutable(), world.dimension());
+        String waystoneHash = WaystoneHashUtil.getHash(centerPos.immutable(), world.dimension());
         WaystoneRecord record = storage.getWaystone(waystoneHash);
         boolean newlyClaimed = record == null;
 

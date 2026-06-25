@@ -1,7 +1,6 @@
 package me.fukudck.vex.mixin;
 
-import me.fukudck.vex.VEx;
-import me.fukudck.vex.registries.VExItems;
+import me.fukudck.vex.registry.VExItems;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.EnchantmentMenu;
 import net.minecraft.world.item.ItemStack;

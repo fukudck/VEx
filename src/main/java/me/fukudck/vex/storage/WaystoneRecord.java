@@ -6,7 +6,7 @@ import com.mojang.authlib.minecraft.MinecraftSessionService;
 import com.mojang.authlib.yggdrasil.ProfileResult;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import me.fukudck.vex.util.HashUtil;
+import me.fukudck.vex.util.WaystoneHashUtil;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.UUIDUtil;
@@ -199,11 +199,11 @@ public final class WaystoneRecord {
     }
 
     public String asString() {
-        return HashUtil.waystoneIdentifier(pos, world);
+        return WaystoneHashUtil.waystoneIdentifier(pos, world);
     }
 
     public String getHash() {
-        return HashUtil.getHash(this);
+        return WaystoneHashUtil.getHash(this);
     }
 
     public Component getWaystoneText() {

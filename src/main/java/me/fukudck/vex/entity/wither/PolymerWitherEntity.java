@@ -1,9 +1,9 @@
 package me.fukudck.vex.entity.wither;
 
 import eu.pb4.polymer.core.api.entity.PolymerEntity;
-import me.fukudck.vex.entity.wither.goals.WitherChargeAttackGoal;
-import me.fukudck.vex.entity.wither.goals.WitherSlamAttackGoal;
-import me.fukudck.vex.entity.wither.goals.WitherStrafeShootGoal;
+import me.fukudck.vex.entity.wither.goal.WitherChargeAttackGoal;
+import me.fukudck.vex.entity.wither.goal.WitherSlamAttackGoal;
+import me.fukudck.vex.entity.wither.goal.WitherStrafeShootGoal;
 import net.fabricmc.fabric.api.networking.v1.context.PacketContext;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.particles.ParticleTypes;

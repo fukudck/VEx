@@ -1,4 +1,4 @@
-package me.fukudck.vex.entity.wither.goals;
+package me.fukudck.vex.entity.wither.goal;
 
 import me.fukudck.vex.entity.wither.PolymerWitherEntity;
 import net.minecraft.core.particles.ParticleTypes;

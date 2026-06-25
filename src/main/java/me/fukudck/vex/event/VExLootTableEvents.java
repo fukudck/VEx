@@ -1,6 +1,6 @@
-package me.fukudck.vex.events;
+package me.fukudck.vex.event;
 
-import me.fukudck.vex.registries.VExItems;
+import me.fukudck.vex.registry.VExItems;
 import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
 import net.minecraft.advancements.criterion.DataComponentMatchers;
 import net.minecraft.advancements.criterion.EnchantmentPredicate;

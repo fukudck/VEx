@@ -1,4 +1,4 @@
-package me.fukudck.vex.items;
+package me.fukudck.vex.item;
 
 import eu.pb4.polymer.core.api.item.SimplePolymerItem;
 import net.minecraft.network.chat.Component;
