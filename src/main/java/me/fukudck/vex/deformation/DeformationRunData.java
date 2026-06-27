@@ -9,8 +9,8 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.saveddata.SavedData;
-import net.minecraft.world.level.storage.SavedDataStorage;
 import net.minecraft.world.level.saveddata.SavedDataType;
+import net.minecraft.world.level.storage.SavedDataStorage;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -46,13 +46,27 @@ public class DeformationRunData extends SavedData {
     }
 
     public RunRecord getOrCreateRun(ServerPlayer player, BlockPos entrancePos) {
-        return this.runs.computeIfAbsent(player.getUUID(), uuid -> {
-            int index = this.nextRunIndex++;
-            int gridX = index % 128;
-            int gridZ = index / 128;
-            BlockPos origin = new BlockPos((gridX * 1024) - 32768, 64, (gridZ * 1024) - 32768);
-            return new RunRecord(origin, entrancePos.immutable(), false, 1 + player.getRandom().nextInt(9));
-        });
+        RunRecord existing = this.runs.get(player.getUUID());
+        if (existing != null && existing.dungeonOrigin().getY() > 48) {
+            this.runs.remove(player.getUUID());
+            existing = null;
+        }
+        if (existing != null) {
+            return existing;
+        }
+
+        int index = this.nextRunIndex++;
+        int gridX = index % 128;
+        int gridZ = index / 128;
+        BlockPos origin = new BlockPos((gridX * 1024) - 32768, 8, (gridZ * 1024) - 32768);
+        RunRecord run = new RunRecord(origin, entrancePos.immutable(), false, 1 + player.getRandom().nextInt(9));
+        this.runs.put(player.getUUID(), run);
+        this.setDirty();
+        return run;
+    }
+
+    public RunRecord getRun(ServerPlayer player) {
+        return this.runs.get(player.getUUID());
     }
 
     public void markGenerated(ServerPlayer player) {
